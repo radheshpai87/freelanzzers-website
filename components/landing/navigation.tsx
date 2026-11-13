@@ -11,6 +11,7 @@ const navLinks = [
   { name: "Pricing", href: "/#pricing" },
   { name: "Digital Audit", href: "/audit" },
   { name: "Scope Calculator", href: "/calculator" },
+  { name: "Launch Stage", href: "/launch" },
 ];
 
 export function Navigation() {
@@ -57,10 +58,15 @@ export function Navigation() {
             ))}
           </div>
 
-          <div className="hidden items-center gap-5 md:flex">
+          <div className="hidden items-center gap-4 md:flex">
             <ThemeToggle />
-            <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Sign in
+            <a
+              href="/launch"
+              className="flex items-center gap-2 rounded-full border border-[#2bb5d6]/40 bg-[#071a2b] px-3.5 py-1.5 font-mono text-xs text-[#2bb5d6] transition-all hover:border-[#2bb5d6] hover:bg-[#2bb5d6]/10"
+              title="Chief Guest Launch Remote Console"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ffa24c] animate-ping" />
+              <span>Stage Launch</span>
             </a>
             <Button
               asChild

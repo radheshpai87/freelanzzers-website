@@ -29,6 +29,13 @@ export function HeroSection() {
             >
               See how it works
             </a>
+            <a
+              href="/launch"
+              className="inline-flex items-center gap-2 rounded-full border border-[#2bb5d6]/40 bg-[#071a2b]/70 px-5 py-4 font-mono text-xs text-[#2bb5d6] transition-all hover:border-[#2bb5d6] hover:bg-[#2bb5d6]/15 hover:shadow-[0_0_15px_rgba(43,181,214,0.3)]"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#ffa24c] animate-ping" />
+              Chief Guest Launch Stage
+            </a>
           </div>
           <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-xs text-muted-foreground">
             <span className="flex items-center gap-2">
