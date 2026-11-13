@@ -6,9 +6,11 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "Architecture", href: "#architecture" },
-  { name: "Promise", href: "#promise" },
-  { name: "Pricing", href: "#pricing" },
+  { name: "Architecture", href: "/#architecture" },
+  { name: "Promise", href: "/#promise" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "Digital Audit", href: "/audit" },
+  { name: "Scope Calculator", href: "/calculator" },
 ];
 
 export function Navigation() {
@@ -61,10 +63,11 @@ export function Navigation() {
               Sign in
             </a>
             <Button
+              asChild
               size="sm"
               className="rounded-full bg-[#ffa24c] px-5 font-semibold text-[#0d2942] transition-all hover:bg-[#ffb36d] hover:shadow-[0_0_18px_rgba(255,162,76,0.4)] hover:-translate-y-0.5"
             >
-              Start a system
+              <a href="/#pricing">Install your system</a>
             </Button>
           </div>
 
@@ -94,8 +97,10 @@ export function Navigation() {
                 </a>
               ))}
               <div className="mt-4 flex flex-col gap-3">
-                <Button className="rounded-full bg-[#ffa24c] font-semibold text-[#0d2942] hover:bg-[#ffb36d]">
-                  Start a system
+                <Button asChild className="rounded-full bg-[#ffa24c] font-semibold text-[#0d2942] hover:bg-[#ffb36d]">
+                  <a href="/#pricing" onClick={() => setIsMobileMenuOpen(false)}>
+                    Install your system
+                  </a>
                 </Button>
               </div>
             </div>

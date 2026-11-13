@@ -12,7 +12,7 @@ export function HeroSection() {
           <div className="mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.24em] text-primary">
             <span className="h-1.5 w-1.5 rounded-full bg-[#f58a24] shadow-[0_0_8px_rgba(245,138,36,0.7)]" />
             <span className="h-px w-8 bg-primary/40" />
-            Commercial infrastructure for local business
+            Technology for businesses without a tech team
           </div>
           <h1 className="max-w-4xl text-[clamp(3.5rem,8vw,8.5rem)] leading-[.86] tracking-[-.07em]">Your business,<br /><span className="text-primary">always open.</span></h1>
           <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted-foreground">We don&apos;t build static websites that get lost on the internet. We install a Commercial Operating System that captures discovery, converts intent, and automates repeat revenue.</p>
@@ -37,8 +37,15 @@ export function HeroSection() {
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary" />
-              Built for regional growth
+              Mangaluru & Kannur • Phase 1
             </span>
+            <span className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-primary" />
+              Student talent + Central QA
+            </span>
+          </div>
+          <div className="mt-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground/70">
+            For: Restaurants · Cafes · Salons · Clinics · Retail · Local Services
           </div>
         </div>
         <div className="relative hidden h-full min-h-[420px] lg:block" aria-hidden="true" />

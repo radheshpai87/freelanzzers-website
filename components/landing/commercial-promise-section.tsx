@@ -15,9 +15,9 @@ export function CommercialPromiseSection() {
           </div>
           <div className="grid gap-8 sm:grid-cols-3">
             {[
-              { icon: ShieldCheck, title: "10-transaction lock", text: "Milestone-based delivery reduces implementation risk." },
-              { icon: Workflow, title: "End-to-end cash capture", text: "Track the lifecycle from Maps discovery to follow-up." },
-              { icon: Sparkles, title: "SaaS gateway", text: "Start small, then expand into automation modules." },
+              { icon: ShieldCheck, title: "10-transaction lock", text: "50% advance to start. Final 50% due only after 10 verified live customer transactions." },
+              { icon: Workflow, title: "0% Commission Cut", text: "Direct UPI payments without losing 20-30% margin to third-party delivery apps." },
+              { icon: Sparkles, title: "Student Talent + QA", text: "Built by emerging engineers, reviewed and verified by senior technical leads." },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="border-l border-[#176fa6]/50 pl-5">
                 <Icon className="mb-6 h-6 w-6 text-[#2bb5d6]" />

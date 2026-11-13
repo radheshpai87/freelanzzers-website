@@ -1,6 +1,29 @@
 import { ArrowRight, Check } from "lucide-react";
 
-const plans = [{ name: "WhatsApp Cash Engine", price: "₹18k–₹25k", margin: "85%+ gross margin target", desc: "Recover missed demand and bring orders direct.", features: ["WhatsApp Cloud bot", "Dynamic counter QR", "Missed-call auto-capture", "Broadcast re-engagement"] }, { name: "Full Triad Retail OS", price: "₹40k–₹60k", margin: "75–80% gross margin target", desc: "The complete discovery-to-retention system.", features: ["Everything in Cash Engine", "5-km Google Maps pack", "Next.js storefront", "UPI bill-split engine"], featured: true }, { name: "Enterprise Commerce Suite", price: "₹75k+", margin: "₹10k / month AMC", desc: "Deep infrastructure for high-volume operators.", features: ["Everything in Retail OS", "In-store tablet kiosk", "Real-time inventory sync", "Dedicated monthly AMC"] }];
+const plans = [
+  {
+    name: "WhatsApp Cash Engine",
+    price: "₹18k–₹25k",
+    margin: "7–10 days delivery",
+    desc: "Recover missed demand and bring orders directly through WhatsApp.",
+    features: ["WhatsApp Cloud bot", "Dynamic counter QR", "Missed-call auto-capture", "Broadcast re-engagement"],
+  },
+  {
+    name: "Full Triad Retail OS",
+    price: "₹40k–₹60k",
+    margin: "10–14 days delivery",
+    desc: "The complete discovery-to-retention system for local shops and cafes.",
+    features: ["Everything in Cash Engine", "5-km Google Maps pack", "Next.js storefront", "0% commission direct UPI"],
+    featured: true,
+  },
+  {
+    name: "Enterprise Commerce Suite",
+    price: "₹75k+",
+    margin: "14–21 days delivery",
+    desc: "Deep infrastructure for clinics, multi-outlet, or high-volume operators.",
+    features: ["Everything in Retail OS", "Operations dashboard", "AI Business Assistant", "Dedicated monthly AMC"],
+  },
+];
 
 export function PricingSection() {
   return (
