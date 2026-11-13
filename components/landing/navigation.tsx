@@ -6,9 +6,9 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "Architecture", href: "/#architecture" },
-  { name: "Promise", href: "/#promise" },
-  { name: "Pricing", href: "/#pricing" },
+  { name: "Architecture", href: "/architecture" },
+  { name: "Promise", href: "/promise" },
+  { name: "Pricing", href: "/pricing" },
   { name: "Digital Audit", href: "/audit" },
   { name: "Scope Calculator", href: "/calculator" },
 ];
@@ -33,7 +33,7 @@ export function Navigation() {
         }`}
       >
         <div className={`flex items-center justify-between px-6 lg:px-8 ${isScrolled ? "h-14" : "h-20"}`}>
-          <a href="#" className="flex items-center gap-2.5" aria-label="FreeLanZZers home">
+          <a href="/" className="flex items-center gap-2.5" aria-label="FreeLanZZers home">
             <span className="flex h-9 w-9 items-center justify-center bg-transparent">
               <img
                 src="/freelanzzers-emblem-dark.png"
@@ -59,15 +59,12 @@ export function Navigation() {
 
           <div className="hidden items-center gap-5 md:flex">
             <ThemeToggle />
-            <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Sign in
-            </a>
             <Button
               asChild
               size="sm"
               className="rounded-full bg-[#ffa24c] px-5 font-semibold text-[#0d2942] transition-all hover:bg-[#ffb36d] hover:shadow-[0_0_18px_rgba(255,162,76,0.4)] hover:-translate-y-0.5"
             >
-              <a href="/#pricing">Install your system</a>
+              <a href="/pricing">Install your system</a>
             </Button>
           </div>
 
@@ -98,7 +95,7 @@ export function Navigation() {
               ))}
               <div className="mt-4 flex flex-col gap-3">
                 <Button asChild className="rounded-full bg-[#ffa24c] font-semibold text-[#0d2942] hover:bg-[#ffb36d]">
-                  <a href="/#pricing" onClick={() => setIsMobileMenuOpen(false)}>
+                  <a href="/pricing" onClick={() => setIsMobileMenuOpen(false)}>
                     Install your system
                   </a>
                 </Button>

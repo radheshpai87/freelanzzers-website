@@ -4,19 +4,19 @@ import { ArrowUpRight } from "lucide-react";
 
 const footerLinks = {
   System: [
-    { name: "Three Engines", href: "#architecture" },
-    { name: "Guarantee", href: "#promise" },
-    { name: "Pricing Tiers", href: "#pricing" },
+    { name: "Three Engines", href: "/architecture" },
+    { name: "Guarantee", href: "/promise" },
+    { name: "Pricing Tiers", href: "/pricing" },
   ],
   Platform: [
     { name: "Free Digital Audit", href: "/audit" },
     { name: "Scope Calculator", href: "/calculator" },
-    { name: "Scout Network", href: "#" },
+    { name: "Scout Network", href: "/architecture" },
   ],
   Company: [
-    { name: "About FreeLanZZers", href: "#" },
-    { name: "Mangaluru & Kannur", href: "#" },
-    { name: "Developer Network", href: "#" },
+    { name: "About FreeLanZZers", href: "/promise" },
+    { name: "Mangaluru & Kannur", href: "/architecture" },
+    { name: "Developer Network", href: "/promise" },
   ],
 };
 
