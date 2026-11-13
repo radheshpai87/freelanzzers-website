@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
 const plans = [
@@ -75,7 +76,7 @@ export function PricingSection() {
                   </li>
                 ))}
               </ul>
-              <a
+              <Link
                 href="/calculator"
                 className={`mt-auto flex items-center justify-between rounded-full border px-6 py-3.5 text-sm font-semibold transition-all ${
                   plan.featured
@@ -84,7 +85,7 @@ export function PricingSection() {
                 }`}
               >
                 Build my system <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
             </article>
           ))}
         </div>

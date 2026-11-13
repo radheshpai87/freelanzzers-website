@@ -1,33 +1,16 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-
-const footerLinks = {
-  System: [
-    { name: "Three Engines", href: "/architecture" },
-    { name: "Guarantee", href: "/promise" },
-    { name: "Pricing Tiers", href: "/pricing" },
-  ],
-  Platform: [
-    { name: "Free Digital Audit", href: "/audit" },
-    { name: "Scope Calculator", href: "/calculator" },
-    { name: "Scout Network", href: "/architecture" },
-  ],
-  Company: [
-    { name: "About FreeLanZZers", href: "/promise" },
-    { name: "Mangaluru & Kannur", href: "/architecture" },
-    { name: "Developer Network", href: "/promise" },
-  ],
-};
+import Link from "next/link";
+import { scrollToSection } from "@/components/smooth-scroll";
 
 export function FooterSection() {
   return (
     <footer className="border-t border-[#176fa6]/30 bg-[#0d2942] dark:bg-[#071a2b] text-[#eaf4f8] transition-colors duration-300">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <div className="grid gap-12 border-b border-[#176fa6]/30 py-16 lg:grid-cols-[1.1fr_2fr] lg:py-24">
+        <div className="grid gap-16 py-20 lg:grid-cols-[1.2fr_.8fr]">
           <div>
-            <div className="mb-6 flex items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center bg-transparent">
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center">
                 <img
                   src="/freelanzzers-emblem-dark.png"
                   alt="FreeLanZZers logo"
@@ -40,33 +23,94 @@ export function FooterSection() {
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-[#b5d2e0]">Student-powered digital transformation connecting local businesses across Mangaluru &amp; Kannur with websites, WhatsApp automation, and QR commerce.</p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
-            {Object.entries(footerLinks).map(([title, links]) => (
-              <div key={title}>
-                <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-[#2bb5d6]">{title}</h3>
-                <ul className="space-y-4">
-                  {links.map((link) => (
-                    <li key={link.name}>
-                      <a href={link.href} className="text-sm text-[#b5d2e0] transition-colors hover:text-[#2bb5d6]">
-                        {link.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div>
+              <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-[#2bb5d6]">System</h3>
+              <ul className="space-y-4 text-sm text-[#b5d2e0]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("architecture")}
+                    className="transition-colors hover:text-[#2bb5d6] cursor-pointer"
+                  >
+                    Three Engines
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("promise")}
+                    className="transition-colors hover:text-[#2bb5d6] cursor-pointer"
+                  >
+                    Guarantee
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("pricing")}
+                    className="transition-colors hover:text-[#2bb5d6] cursor-pointer"
+                  >
+                    Pricing Tiers
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-[#2bb5d6]">Platform</h3>
+              <ul className="space-y-4 text-sm text-[#b5d2e0]">
+                <li>
+                  <Link href="/audit" className="transition-colors hover:text-[#2bb5d6]">
+                    Free Digital Audit
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/calculator" className="transition-colors hover:text-[#2bb5d6]">
+                    Scope Calculator
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/launch" className="transition-colors hover:text-[#2bb5d6]">
+                    Launch Ceremony
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-[#2bb5d6]">Company</h3>
+              <ul className="space-y-4 text-sm text-[#b5d2e0]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("promise")}
+                    className="transition-colors hover:text-[#2bb5d6] cursor-pointer"
+                  >
+                    About FreeLanZZers
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("architecture")}
+                    className="transition-colors hover:text-[#2bb5d6] cursor-pointer"
+                  >
+                    Mangaluru &amp; Kannur
+                  </button>
+                </li>
+                <li>
+                  <Link href="/calculator" className="transition-colors hover:text-[#2bb5d6]">
+                    Developer Network
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
-        <div className="flex flex-col justify-between gap-5 py-8 text-xs text-[#8bb1c7] sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-5 py-8 text-xs text-[#8bb1c7] sm:flex-row sm:items-center border-t border-[#176fa6]/20">
           <p>© 2026 FreeLanZZers Technologies. Founding Team: Muhammed Shameer · Humraz Afsal · Safwan M</p>
           <div className="flex items-center gap-6">
-            <span className="font-mono text-[11px] text-[#2bb5d6]">Mangaluru &amp; Kannur • Phase 1</span>
-            <span className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f58a24] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#f58a24]" />
-              </span>
-              Systems operational
-            </span>
+            <span>Phase 1: Mangaluru &amp; Kannur</span>
           </div>
         </div>
       </div>

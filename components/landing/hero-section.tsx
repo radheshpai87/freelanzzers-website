@@ -2,6 +2,7 @@
 
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { ParallaxField } from "@/components/landing/parallax-field";
+import { scrollToSection } from "@/components/smooth-scroll";
 
 export function HeroSection() {
   return (
@@ -17,18 +18,20 @@ export function HeroSection() {
           <h1 className="max-w-4xl text-[clamp(3.5rem,8vw,8.5rem)] leading-[.86] tracking-[-.07em]">Your business,<br /><span className="text-primary">always open.</span></h1>
           <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted-foreground">We don&apos;t build static websites that get lost on the internet. We install a Commercial Operating System that captures discovery, converts intent, and automates repeat revenue.</p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <a
-              href="/pricing"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#ffa24c] px-7 py-4 text-sm font-semibold text-[#0d2942] transition-all hover:-translate-y-1 hover:bg-[#ffb36d] hover:shadow-[0_0_24px_rgba(255,162,76,0.4)]"
+            <button
+              type="button"
+              onClick={() => scrollToSection("pricing")}
+              className="group inline-flex items-center gap-3 rounded-full bg-[#ffa24c] px-7 py-4 text-sm font-semibold text-[#0d2942] transition-all hover:-translate-y-1 hover:bg-[#ffb36d] hover:shadow-[0_0_24px_rgba(255,162,76,0.4)] cursor-pointer"
             >
               Install your COS <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href="/architecture"
-              className="inline-flex items-center gap-3 rounded-full border border-border px-6 py-4 text-sm transition-colors hover:border-primary hover:text-primary"
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("architecture")}
+              className="inline-flex items-center gap-3 rounded-full border border-border px-6 py-4 text-sm transition-colors hover:border-primary hover:text-primary cursor-pointer"
             >
               See how it works
-            </a>
+            </button>
           </div>
           <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-xs text-muted-foreground">
             <span className="flex items-center gap-2">
