@@ -11,7 +11,6 @@ const footerLinks = {
   Platform: [
     { name: "Free Digital Audit", href: "/audit" },
     { name: "Scope Calculator", href: "/calculator" },
-    { name: "Launch Ceremony", href: "/launch" },
     { name: "Scout Network", href: "#" },
   ],
   Company: [
