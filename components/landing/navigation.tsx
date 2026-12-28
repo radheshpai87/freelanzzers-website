@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/site/logo";
-import { ScrollLink } from "@/components/site/scroll-link";
 import { SoonLink } from "@/components/site/soon-link";
 import { ThemeButton } from "@/components/site/theme-button";
 import { Turntable } from "@/components/site/turntable";
@@ -13,7 +12,7 @@ import { SERVICES } from "@/lib/catalog";
 const items = [
   { name: "Our work", href: "/work" },
   { name: "Prices", href: "/calculator" },
-  { name: "Join us", to: "join" },
+  { name: "Join us", href: "/join" },
 ];
 /** The word rolls over like a price flap. */
 const Roll = ({ children }: { children: string }) => <span className="roll"><span>{children}</span><span aria-hidden="true">{children}</span></span>;
@@ -36,10 +35,7 @@ export function Navigation() {
   }, [open]);
 
   const links = (className: string) =>
-    items.map((i) =>
-      i.to ? <ScrollLink key={i.name} to={i.to} onGo={close} className={className}><Roll>{i.name}</Roll></ScrollLink>
-        : <Link key={i.name} href={i.href!} onClick={close} aria-current={pathname === i.href ? "page" : undefined} className={className}><Roll>{i.name}</Roll></Link>,
-    );
+    items.map((i) => <Link key={i.name} href={i.href} onClick={close} aria-current={pathname === i.href ? "page" : undefined} className={className}><Roll>{i.name}</Roll></Link>);
 
   return (
     <header ref={header} className="island-wrap">

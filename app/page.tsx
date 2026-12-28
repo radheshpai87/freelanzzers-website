@@ -1,17 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { FooterSection } from "@/components/landing/footer-section";
 import { Navigation } from "@/components/landing/navigation";
 import { ScrollHandler } from "@/components/landing/scroll-handler";
 import { JsonLd } from "@/components/site/json-ld";
 import { Coast } from "@/components/site/coast";
+import { JoinPanels } from "@/components/site/join-panels";
 import { LoadAhead } from "@/components/site/load-ahead";
-import { PortalLink } from "@/components/site/soon-link";
-import { Turntable } from "@/components/site/turntable";
 import { CUSTOM_WORK, SERVICES } from "@/lib/catalog";
-import { TIERS } from "@/lib/rules";
 import { seo, SITE, siteUrl } from "@/lib/seo";
-import { CONTACT, portalUrl } from "@/lib/site";
+import { CONTACT } from "@/lib/site";
 import { WORK } from "@/lib/work";
 
 export const metadata = seo({
@@ -91,26 +89,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="join" className="grid scroll-mt-0 overflow-clip lg:grid-cols-2">
-          <article className="flex flex-col items-start bg-[#3b6f8c] px-5 pt-20 text-white sm:px-8 lg:px-14 lg:pt-28">
-            <h2 className="big">Know a shop?</h2>
-            <p className="mt-5 max-w-sm text-xl leading-relaxed">Introduce its owner to us and earn {TIERS[0].commission} to {TIERS[2].commission}% when they sign up.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <PortalLink href={portalUrl("scout", "/join")} className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-[#17334a] transition-colors hover:bg-[#e3b48a]">Be a scout <ArrowRight className="h-4 w-4" /></PortalLink>
-              <PortalLink href={portalUrl("scout", "/demo")} className="rounded-full border border-white/60 px-6 py-3.5 text-[15px] font-medium transition-colors hover:bg-white/10">Try it first</PortalLink>
-            </div>
-            <img src="/coast/scooter.webp" alt="" width={675} height={554} loading="lazy" className="from-left mt-auto w-[min(70%,25rem)] self-end pb-10 pt-14" />
-          </article>
-          <article className="flex flex-col items-start bg-[#a9cad4] px-5 pt-20 text-[#17334a] sm:px-8 lg:px-14 lg:pt-28">
-            <h2 className="big">Know some code?</h2>
-            <p className="mt-5 max-w-sm text-xl leading-relaxed">Help us build the answers. See the pay before you take the work.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <PortalLink href={portalUrl("dev", "/join")} className="inline-flex items-center gap-2.5 rounded-full bg-[#17334a] px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[#2d6886]">Join with GitHub <ArrowUpRight className="h-4 w-4" /></PortalLink>
-              <PortalLink href={portalUrl("dev", "/demo")} className="rounded-full border border-[#17334a]/50 px-6 py-3.5 text-[15px] font-medium transition-colors hover:bg-white/30">Try it first</PortalLink>
-            </div>
-            <span className="from-right mt-auto w-[min(80%,28rem)] self-end pt-6"><Turntable slug="website" /></span>
-          </article>
-        </section>
+        <JoinPanels />
       </main>
       <FooterSection />
     </>
