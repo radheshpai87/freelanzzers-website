@@ -280,6 +280,9 @@ a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
 
 @media (prefers-reduced-motion: no-preference) {
   .fly-in { animation: fly-in 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+  /* In the menu an object looks slowly right and left while you point at it, and stays where you leave it. */
+  .turn.turn-hover img { animation: sway 3.6s infinite paused; animation-timeline: auto; }
+  a:is(:hover, :focus-visible) > .turn.turn-hover img { animation-play-state: running; }
   .ride-in { animation: ride-in 2s cubic-bezier(.15, .7, .2, 1) both; }
   .island { animation: drop .7s cubic-bezier(.2, .9, .3, 1) both; }
 
@@ -288,8 +291,6 @@ a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
     .island-trail img { display: block; }
 
     .turn img { animation: turn steps(16, jump-none) both; animation-timeline: view(); animation-range: cover 5% cover 95%; }
-    .turn-hover img { animation: none; transition: transform .7s steps(15); }
-    a:is(:hover, :focus-visible) > .turn-hover img { transform: translateX(-93.75%); }
 
     /* The ride. It needs a wide screen: on a phone one flick would rush past three services. */
     @media (min-width: 768px) and (min-height: 540px) {
@@ -341,6 +342,14 @@ a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
   }
 }
 @keyframes turn { from { transform: translateX(0); } to { transform: translateX(-93.75%); } }
+/* Every step is one whole view (6.25%), so it never stops between two. */
+@keyframes sway {
+  0% { transform: translateX(-50%); animation-timing-function: steps(7); }
+  23.33% { transform: translateX(-93.75%); animation-timing-function: steps(7); }
+  46.67% { transform: translateX(-50%); animation-timing-function: steps(8); }
+  73.33% { transform: translateX(0); animation-timing-function: steps(8); }
+  100% { transform: translateX(-50%); }
+}
 @keyframes fly-in { from { transform: translate(-90vw, 16svh) rotate(-16deg); } 70% { transform: translate(2vw, -3svh) rotate(-7deg); } to { transform: rotate(-4deg); } }
 @keyframes ride-in { from { transform: translateX(-60vw); } }
 @keyframes drop { from { transform: translateY(-120px); } }
@@ -362,5 +371,5 @@ a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .printing, .settle { animation: none; }
-  .sheet, .roll > span, .island-more, .island-plus, .porthole *, .turn-hover img { transition: none; }
+  .sheet, .roll > span, .island-more, .island-plus, .porthole * { transition: none; }
 }
