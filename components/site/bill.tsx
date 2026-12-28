@@ -2,10 +2,10 @@ import { inr } from "@/lib/catalog";
 
 export interface BillLine { label: string; amount: number; note?: string }
 
-/** A printed shop bill. Give it a new `key` to print it again. */
+/** A printed shop bill. */
 export function Bill({ title, lines, total, foot, className = "" }: { title: string; lines: BillLine[]; total: BillLine; foot?: string; className?: string }) {
   return (
-    <div className={`printing w-full drop-shadow-[0_18px_30px_rgba(7,26,43,.28)] ${className}`}>
+    <div className={`paper settle w-full ${className}`}>
       <div className="bill px-6 pb-9 pt-7 text-[13px] leading-snug">
         <p className="text-center text-sm font-bold">FreeLanZZers</p>
         <p className="mt-1 text-center text-[12px] text-[#17334a]/75">{title}</p>

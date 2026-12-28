@@ -1,7 +1,5 @@
-import { Suspense } from "react";
 import { FooterSection } from "@/components/landing/footer-section";
 import { Navigation } from "@/components/landing/navigation";
-import { BillBuilder } from "@/components/site/bill-builder";
 import { BillFromLink } from "@/components/site/bill-from-link";
 import { seo } from "@/lib/seo";
 
@@ -14,7 +12,7 @@ export default function CalculatorPage() {
       <section className="wrap pb-28 pt-32 lg:pt-36">
         <h1 className="big">Build your bill.</h1>
         <p className="mb-14 mt-5 max-w-xl text-lg text-muted-foreground">Know what you need? Pick it and add extras. The price you see is the brochure price, worked out for your first year.</p>
-        <Suspense fallback={<BillBuilder first="pos" />}><BillFromLink /></Suspense>
+        <BillFromLink />
       </section>
       <FooterSection />
     </main>

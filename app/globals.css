@@ -180,8 +180,9 @@
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--notch) * 2) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--notch)) no-repeat;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--notch) * 2) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--notch)) no-repeat;
 }
-.printing { animation: print 0.9s steps(14, end); }
-@keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+/* The shadow is a plain box behind the bill. A filter on the torn edge had to be redrawn every frame and flickered. */
+.paper { position: relative; isolation: isolate; }
+.paper::before { content: ""; position: absolute; z-index: -1; inset: 0 0 8px; box-shadow: 0 18px 40px rgba(7, 26, 43, 0.28); }
 
 .settle { animation: settle 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes settle { from { opacity: 0; transform: translateY(10px); } }
@@ -378,6 +379,6 @@ a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
 @keyframes cross-page { from { transform: translateX(-30vw); } to { transform: translateX(105vw); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .printing, .settle { animation: none; }
+  .settle { animation: none; }
   .sheet, .roll > span, .island-more, .island-plus, .porthole * { transition: none; }
 }
