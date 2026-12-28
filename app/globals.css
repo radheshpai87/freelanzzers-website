@@ -304,7 +304,7 @@
 .tabular-nums { font-variant-numeric: normal !important; }
 
 /* A service object. The picture is 16 views in a row, and scrolling past turns it. */
-.turn { display: block; aspect-ratio: 1; overflow: hidden; }
+.turn { display: block; aspect-ratio: 1; overflow: hidden; overflow: clip; } /* clip, because hidden would stop the scroll animation inside */
 .turn img { display: block; width: 1600%; max-width: none; height: 100%; transform: translateX(-50%); }
 
 /* The navbar ---------------------------------------------------------------- */
@@ -378,12 +378,18 @@
 .coast-thing { width: min(100%, 24rem); margin: -1rem auto 0; }
 .coast-end .cta { margin-top: 1.4rem; }
 .coast-front { display: none; }
+@media (max-height: 539px) { .coast-scooter { display: none; } }
+.coast-passing { position: absolute; z-index: 1; bottom: 40%; left: 0; width: 7.5rem; max-width: none; }
+@media (min-width: 768px) and (min-height: 540px) { .coast-passing { display: none; } }
+@media (max-width: 767px) { .coast-stops { gap: 5.5rem; padding-block: 5rem 22svh; } .coast-thing { width: min(84%, 21rem); margin-top: .5rem; } }
 .coast-plane { position: absolute; z-index: 3; top: 49svh; left: 70vw; width: clamp(5.5rem, 12vw, 12rem); pointer-events: none; }
 .coast-scooter { position: absolute; z-index: 4; top: calc(97svh - clamp(5rem, min(21svh, 28vw), 12rem)); left: 7vw; height: clamp(5rem, min(21svh, 28vw), 12rem); pointer-events: none; }
 .coast-scooter img { height: 100%; width: auto; max-width: none; }
 
 /* Things that cross the page ------------------------------------------------ */
 .sheet { display: block; border-radius: 14px; overflow: hidden; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+/* On a phone you swipe the demos yourself. */
+@media (max-width: 767px) { .swipe { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; padding-bottom: 1.5rem; } .swipe > li { scroll-snap-align: start; } }
 a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -399,42 +405,52 @@ a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
     .turn-hover img { animation: none; transition: transform .7s steps(15); }
     a:is(:hover, :focus-visible) > .turn-hover img { transform: translateX(-93.75%); }
 
-    /* The ride */
-    .coast { height: calc(100svh + var(--pan) * .62vw); view-timeline: --coast block; }
-    .coast-start { top: calc((50 + var(--n) * .5) * .62vw); }
-    .coast-view { position: sticky; top: 0; height: 100svh; }
-    .coast-land { position: absolute; inset: 0 auto 0 0; width: calc((var(--pan) + 100) * 1vw); }
-    .coast-hello { position: absolute; inset: 0 auto auto 0; width: 100vw; }
-    .coast-stops { display: block; position: absolute; inset: 0; padding: 0; }
-    .coast-stop { --at: calc((50 + var(--n) * (var(--i) + .5)) / var(--pan) * 100%); position: absolute; top: 0; height: 100%; width: calc(var(--n) * 1vw); left: calc((100 + var(--n) * var(--i)) * 1vw); }
-    .coast-name { margin-top: clamp(6rem, 14svh, 9rem); font-size: clamp(2.6rem, min(10.6vw, 17svh), 4.6rem); white-space: nowrap; }
-    @media (min-width: 768px) { .coast-name { font-size: min(8.2vw, 17svh); } }
-    .coast-price { font-size: clamp(1.05rem, 1.6vw, 1.5rem); }
-    .coast-end .coast-price { margin-inline: auto; max-width: 24rem; }
-    .coast-thing { position: absolute; bottom: 6svh; left: 50%; width: min(60svh, 96vw); margin: 0; translate: -50% 0; }
-    .coast-front { display: block; position: absolute; z-index: 5; inset: auto 0 -7svh; height: 0; }
+    /* The ride. It needs a wide screen: on a phone one flick would rush past three services. */
+    @media (min-width: 768px) and (min-height: 540px) {
+      .coast { height: calc(100svh + var(--pan) * .85vw); view-timeline: --coast block; }
+      .coast-start { top: calc((50 + var(--n) * .5) * .85vw); }
+      .coast-view { position: sticky; top: 0; height: 100svh; }
+      .coast-land { position: absolute; inset: 0 auto 0 0; width: calc((var(--pan) + 100) * 1vw); }
+      .coast-hello { position: absolute; inset: 0 auto auto 0; width: 100vw; }
+      .coast-stops { display: block; position: absolute; inset: 0; padding: 0; }
+      .coast-stop { --at: calc((50 + var(--n) * (var(--i) + .5)) / var(--pan) * 100%); position: absolute; top: 0; height: 100%; width: calc(var(--n) * 1vw); left: calc((100 + var(--n) * var(--i)) * 1vw); }
+      .coast-name { margin-top: clamp(6rem, 14svh, 9rem); font-size: clamp(2.6rem, min(10.6vw, 17svh), 4.6rem); white-space: nowrap; }
+      .coast-name { font-size: min(8.2vw, 17svh); }
+      .coast-price { font-size: clamp(1.05rem, 1.6vw, 1.5rem); }
+      .coast-end .coast-price { margin-inline: auto; max-width: 24rem; }
+      .coast-thing { position: absolute; bottom: 6svh; left: 50%; width: min(60svh, 96vw); margin: 0; translate: -50% 0; }
+      .coast-front { display: block; position: absolute; z-index: 5; inset: auto 0 -7svh; height: 0; }
 
-    .coast :is(.coast-land, .coast-clouds, .coast-boats, .coast-front, .coast-sun, .coast-plane, .coast-scooter, .coast-name, .coast-price, .coast-thing img, .coast-hello h1) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --coast; animation-range: contain 0% contain 100%; }
-    .coast-land { animation-name: pan; }
-    .coast-clouds { animation-name: pan-clouds; }
-    .coast-boats { animation-name: pan-boats; }
-    .coast-front { animation-name: pan-front; }
-    .coast-sun { animation-name: sun; }
-    .coast-plane { animation-name: plane; }
-    .coast-scooter { animation-name: scooter; }
-    .coast .coast-hello h1 { animation-name: leave; animation-range: contain 0% contain 14%; }
-    .coast .coast-stop :is(.coast-name, .coast-price) { animation-name: cross; animation-range: contain calc(var(--at) - 13%) contain calc(var(--at) + 13%); }
-    .coast-price { --far: 22vw; }
-    .coast .coast-stop.coast-end :is(.coast-name, .coast-price) { animation-name: arrive; animation-range: contain 87% contain 100%; }
-    .coast .coast-thing img { animation-name: turn; animation-timing-function: steps(16, jump-none); animation-range: contain calc(var(--at) - 15%) contain calc(var(--at) + 15%); }
+      .coast :is(.coast-land, .coast-clouds, .coast-boats, .coast-front, .coast-sun, .coast-plane, .coast-scooter, .coast-name, .coast-price, .coast-thing img, .coast-hello h1) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --coast; animation-range: contain 0% contain 100%; }
+      .coast-land { animation-name: pan; }
+      .coast-clouds { animation-name: pan-clouds; }
+      .coast-boats { animation-name: pan-boats; }
+      .coast-front { animation-name: pan-front; }
+      .coast-sun { animation-name: sun; }
+      .coast-plane { animation-name: plane; }
+      .coast-scooter { animation-name: scooter; }
+      .coast .coast-hello h1 { animation-name: leave; animation-range: contain 0% contain 14%; }
+      .coast .coast-stop :is(.coast-name, .coast-price) { animation-name: cross; animation-range: contain calc(var(--at) - 13%) contain calc(var(--at) + 13%); }
+      .coast-price { --far: 22vw; }
+      .coast .coast-stop.coast-end :is(.coast-name, .coast-price) { animation-name: arrive; animation-range: contain 87% contain 96%; }
+      .coast .coast-thing img { animation-name: turn; animation-timing-function: steps(16, jump-none); animation-range: contain calc(var(--at) - 15%) contain calc(var(--at) + 15%); }
+    }
+    /* On a phone the services come one below the other, each from its own side. */
+    @media (max-width: 767px), (max-height: 539px) {
+      .coast-thing { --from: 34vw; --tilt: 4deg; animation: from linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+      .coast-stop:nth-child(even) .coast-thing { --from: -34vw; --tilt: -4deg; }
+    }
 
     /* Everything after it */
     .from-left, .from-right { animation: from linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
     .from-left { --from: -62vw; --tilt: -7deg; }
     .from-right { --from: 62vw; --tilt: 7deg; }
-    .row-left, .row-right { animation: row linear both; animation-timeline: view(); }
-    .row-left { --a: 7vw; --b: -19vw; }
-    .row-right { --a: -19vw; --b: 7vw; }
+    @media (max-width: 767px) { .from-left { --from: -22vw; --tilt: -2deg; } .from-right { --from: 22vw; --tilt: 2deg; } .from-left, .from-right { animation-range: entry 0% entry 100%; } }
+    @media (min-width: 768px) {
+      .row-left, .row-right { animation: row linear both; animation-timeline: view(); }
+      .row-left { --a: 7vw; --b: -19vw; }
+      .row-right { --a: -19vw; --b: 7vw; }
+    }
     .cross-page { animation: cross-page linear both; animation-timeline: view(); animation-range: entry 20% exit 60%; }
   }
 }
@@ -443,15 +459,16 @@ a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
 @keyframes ride-in { from { transform: translateX(-60vw); } }
 @keyframes drop { from { transform: translateY(-120px); } }
 @keyframes trail { from { transform: translateX(0); } to { transform: translateX(calc(100cqw - 84px)); } }
-@keyframes pan { to { transform: translate3d(calc(var(--pan) * -1vw), 0, 0); } }
+/* The ride slows down to park at each of the seven stops, so every one is seen. Worked out for --n: 72. */
+@keyframes pan { 13.0% { transform: translate3d(-84.0vw, 0, 0); } 20.2% { transform: translate3d(-88.0vw, 0, 0); } 26.9% { transform: translate3d(-156.0vw, 0, 0); } 34.1% { transform: translate3d(-160.0vw, 0, 0); } 40.8% { transform: translate3d(-228.0vw, 0, 0); } 48.0% { transform: translate3d(-232.0vw, 0, 0); } 54.7% { transform: translate3d(-300.0vw, 0, 0); } 61.9% { transform: translate3d(-304.0vw, 0, 0); } 68.6% { transform: translate3d(-372.0vw, 0, 0); } 75.8% { transform: translate3d(-376.0vw, 0, 0); } 82.5% { transform: translate3d(-444.0vw, 0, 0); } 89.7% { transform: translate3d(-448.0vw, 0, 0); } 96.4% { transform: translate3d(-516.0vw, 0, 0); } to { transform: translate3d(-518.0vw, 0, 0); } }
 @keyframes pan-clouds { to { transform: translate3d(-95vw, 0, 0); } }
 @keyframes pan-boats { to { transform: translate3d(-128vw, 0, 0); } }
-@keyframes pan-front { to { transform: translate3d(calc(var(--pan) * -1.6vw), 0, 0); } }
+@keyframes pan-front { 13.0% { transform: translate3d(-134.4vw, 0, 0); } 20.2% { transform: translate3d(-140.8vw, 0, 0); } 26.9% { transform: translate3d(-249.6vw, 0, 0); } 34.1% { transform: translate3d(-256.0vw, 0, 0); } 40.8% { transform: translate3d(-364.8vw, 0, 0); } 48.0% { transform: translate3d(-371.2vw, 0, 0); } 54.7% { transform: translate3d(-480.0vw, 0, 0); } 61.9% { transform: translate3d(-486.4vw, 0, 0); } 68.6% { transform: translate3d(-595.2vw, 0, 0); } 75.8% { transform: translate3d(-601.6vw, 0, 0); } 82.5% { transform: translate3d(-710.4vw, 0, 0); } 89.7% { transform: translate3d(-716.8vw, 0, 0); } 96.4% { transform: translate3d(-825.6vw, 0, 0); } to { transform: translate3d(-828.8vw, 0, 0); } }
 @keyframes sun { 11% { transform: translate(-8vw, 19svh); } to { transform: translate(-78vw, 21svh); } }
 @keyframes plane { 14% { transform: translate(50vw, -14svh) rotate(-10deg); } 15% { transform: translate(-100vw, -8svh) rotate(-2deg); } 48% { transform: translate(50vw, -13svh) rotate(-8deg); } 49% { transform: translate(-100vw, -8svh) rotate(-2deg); } 100% { transform: translate(4vw, -8svh) rotate(-6deg); } }
 @keyframes scooter { 12% { transform: translateX(4vw) rotate(-2deg); } to { transform: translateX(min(58vw, 100vw - 7vw - 13rem)); } }
 @keyframes leave { to { transform: translateX(-34vw); } }
-@keyframes cross { from { transform: translateX(var(--far, 44vw)); } to { transform: translateX(calc(var(--far, 44vw) * -1)); } }
+@keyframes cross { from { transform: translateX(var(--far, 44vw)); } 22%, 78% { transform: none; } to { transform: translateX(calc(var(--far, 44vw) * -1)); } }
 @keyframes arrive { from { transform: translateX(50vw); } }
 @keyframes from { from { transform: perspective(1200px) translateX(var(--from)) rotateY(var(--tilt)) rotate(var(--tilt)); } }
 @keyframes row { from { transform: translateX(var(--a)); } to { transform: translateX(var(--b)); } }

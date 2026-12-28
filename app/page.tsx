@@ -46,14 +46,14 @@ export default function Home() {
         <ScrollHandler />
         <Coast />
 
-        <section className="overflow-hidden bg-[var(--sand)] py-24 lg:py-32">
+        <section className="overflow-clip bg-[var(--sand)] py-24 lg:py-32">
           <div className="wrap flex flex-wrap items-end justify-between gap-8">
             <h2 className="big">Open one. They work.</h2>
             <Link href="/work" className="cta">All our work <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className="mt-14 space-y-10 lg:mt-20 lg:space-y-14">
-            <ul className="row-left flex w-max gap-6 px-5 lg:gap-10">{WORK.slice(0, 3).map((w) => <Demo key={w.slug} w={w} />)}</ul>
-            <ul className="row-right flex w-max gap-6 px-5 lg:gap-10">{WORK.slice(3).map((w) => <Demo key={w.slug} w={w} />)}</ul>
+            <ul className="row-left swipe flex gap-6 px-5 md:w-max lg:gap-10">{WORK.slice(0, 3).map((w) => <Demo key={w.slug} w={w} />)}</ul>
+            <ul className="row-right swipe flex gap-6 px-5 md:w-max lg:gap-10">{WORK.slice(3).map((w) => <Demo key={w.slug} w={w} />)}</ul>
           </div>
         </section>
 
@@ -87,7 +87,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="join" className="grid scroll-mt-0 overflow-hidden lg:grid-cols-2">
+        <section id="join" className="grid scroll-mt-0 overflow-clip lg:grid-cols-2">
           <article className="flex flex-col items-start bg-[#3b6f8c] px-5 pt-20 text-white sm:px-8 lg:px-14 lg:pt-28">
             <h2 className="big">Know a shop?</h2>
             <p className="mt-5 max-w-sm text-xl leading-relaxed">Introduce us and earn {TIERS[0].commission} to {TIERS[2].commission}% when they sign up.</p>

@@ -44,7 +44,7 @@ export function Coast() {
         <div className="coast-land">
           <div className="coast-sand" aria-hidden="true">
             <svg className="absolute bottom-[calc(100%-1px)] left-0 h-[2.6svh] w-full" preserveAspectRatio="none"><defs><pattern id="shore" width="420" height="24" patternUnits="userSpaceOnUse"><path d="M0 14C70 2 140 2 210 12S350 24 420 14V26H0z" fill="var(--sand)" /></pattern></defs><rect width="100%" height="100%" fill="url(#shore)" /></svg>
-            <span className="coast-road" />
+            <span className="coast-road"><Pic name="scooter" w={675} h={554} className="coast-passing cross-page" /></span>
           </div>
           <div className="coast-hello">
             <h1 className="font-medium">Software<br />for shops.</h1>
