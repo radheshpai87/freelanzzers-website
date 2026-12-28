@@ -1,5 +1,5 @@
 import { Logo } from "@/components/site/logo";
-import { SoonLink } from "@/components/site/soon-link";
+import { PortalLink, SoonLink } from "@/components/site/soon-link";
 import { ScrollLink } from "@/components/site/scroll-link";
 import { SERVICES } from "@/lib/catalog";
 import { CONTACT, portalUrl } from "@/lib/site";
@@ -43,8 +43,8 @@ export function FooterSection() {
             <nav aria-label="Work with us">
               <h2 className="mb-4 font-semibold">Work with us</h2>
               <ul className="space-y-3">
-                <li><a href={portalUrl("scout")} className={link}>Scout portal</a></li>
-                <li><a href={portalUrl("dev")} className={link}>Developer portal</a></li>
+                <li><PortalLink href={portalUrl("scout")} className={link}>Scout portal</PortalLink></li>
+                <li><PortalLink href={portalUrl("dev")} className={link}>Developer portal</PortalLink></li>
                 <li><SoonLink href="/launch" className={link}>Launch ceremony</SoonLink></li>
               </ul>
             </nav>
