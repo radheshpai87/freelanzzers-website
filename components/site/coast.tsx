@@ -6,7 +6,10 @@ import { Turntable } from "@/components/site/turntable";
 import { inr, SERVICES } from "@/lib/catalog";
 
 const Pic = ({ name, w, h, className, eager }: { name: string; w: number; h: number; className: string; eager?: boolean }) => (
-  <img src={`/coast/${name}.webp`} alt="" width={w} height={h} loading={eager ? "eager" : "lazy"} decoding="async" className={className} />
+  <picture className="contents">
+    <source media="(max-width: 767px)" srcSet={`/coast/${name}-small.webp`} />
+    <img src={`/coast/${name}.webp`} alt="" width={w} height={h} loading={eager ? "eager" : "lazy"} decoding="async" className={className} />
+  </picture>
 );
 /** Close to us, so it rushes by. It crosses the middle between two stops and never hides one. */
 const Palm = ({ after, flip }: { after: number; flip?: boolean }) => (
