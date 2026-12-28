@@ -1,164 +1,76 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { scrollToSection } from "@/components/smooth-scroll";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Logo } from "@/components/site/logo";
+import { ScrollLink } from "@/components/site/scroll-link";
+import { ThemeButton } from "@/components/site/theme-button";
+import { Turntable } from "@/components/site/turntable";
+import { SERVICES } from "@/lib/catalog";
 
-type NavItem =
-  | { name: string; type: "scroll"; sectionId: string }
-  | { name: string; type: "route"; href: string };
-
-const navItems: NavItem[] = [
-  { name: "Architecture", type: "scroll", sectionId: "architecture" },
-  { name: "Promise", type: "scroll", sectionId: "promise" },
-  { name: "Pricing", type: "scroll", sectionId: "pricing" },
-  { name: "Digital Audit", type: "route", href: "/audit" },
-  { name: "Scope Calculator", type: "route", href: "/calculator" },
+const items = [
+  { name: "Our work", href: "/work" },
+  { name: "Free audit", href: "/audit" },
+  { name: "Join us", to: "join" },
 ];
+/** The word rolls over like a price flap. */
+const Roll = ({ children }: { children: string }) => <span className="roll"><span>{children}</span><span aria-hidden="true">{children}</span></span>;
 
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
+  const header = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); trigger.current?.focus(); } };
+    const away = (e: Event) => { if (!header.current?.contains(e.target as Node)) setOpen(false); };
+    addEventListener("keydown", key);
+    addEventListener("pointerdown", away);
+    addEventListener("focusin", away);
+    return () => { removeEventListener("keydown", key); removeEventListener("pointerdown", away); removeEventListener("focusin", away); };
+  }, [open]);
 
-  const handleNavClick = (item: NavItem) => {
-    if (item.type === "scroll") {
-      if (pathname === "/") {
-        scrollToSection(item.sectionId);
-      } else {
-        router.push(`/?scroll=${item.sectionId}`);
-      }
-    } else {
-      router.push(item.href);
-    }
-    setIsMobileMenuOpen(false);
-  };
-
-  const handleCtaClick = () => {
-    if (pathname === "/") {
-      scrollToSection("pricing");
-    } else {
-      router.push("/?scroll=pricing");
-    }
-    setIsMobileMenuOpen(false);
-  };
+  const links = (className: string) =>
+    items.map((i) =>
+      i.to ? <ScrollLink key={i.name} to={i.to} onGo={close} className={className}><Roll>{i.name}</Roll></ScrollLink>
+        : <Link key={i.name} href={i.href!} onClick={close} aria-current={pathname === i.href ? "page" : undefined} className={className}><Roll>{i.name}</Roll></Link>,
+    );
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 px-4 transition-all duration-300 ${isScrolled ? "pt-4" : "pt-0"}`}>
-      <nav
-        className={`mx-auto max-w-[1400px] border-border transition-all duration-300 ${
-          isScrolled || isMobileMenuOpen
-            ? "rounded-full border bg-background/90 shadow-2xl shadow-black/10 dark:shadow-cyan-950/30 backdrop-blur-xl"
-            : "border-b bg-background/80 backdrop-blur-md"
-        }`}
-      >
-        <div className={`flex items-center justify-between px-6 lg:px-8 ${isScrolled ? "h-14" : "h-20"}`}>
-          <Link href="/" className="flex items-center gap-2.5" aria-label="FreeLanZZers home">
-            <span className="flex h-9 w-9 items-center justify-center bg-transparent">
-              <img
-                src="/freelanzzers-emblem-dark.png"
-                alt="FreeLanZZers logo"
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="font-display text-xl tracking-tight text-foreground transition-colors">FreeLanZZers</span>
-            <span className="font-mono text-[10px] text-primary">TM</span>
+    <header ref={header} className="island-wrap">
+      <nav className="island" aria-label="Main">
+        <div className="flex h-16 items-center gap-1 pl-5 pr-2.5">
+          <Link href="/" onClick={close} className="mr-auto flex items-center gap-2.5 lg:mr-6" aria-label="FreeLanZZers home">
+            <Logo /><span className="text-[17px] font-semibold tracking-tight">FreeLanZZers</span>
           </Link>
-
-          {/* Desktop Nav Links (No # hashes, no bottom-left url preview on hover!) */}
-          <div className="hidden items-center gap-10 md:flex">
-            {navItems.map((item) => (
-              item.type === "scroll" ? (
-                <button
-                  key={item.name}
-                  type="button"
-                  onClick={() => handleNavClick(item)}
-                  className="text-sm text-muted-foreground transition-colors hover:text-primary cursor-pointer select-none"
-                >
-                  {item.name}
-                </button>
-              ) : (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {item.name}
-                </Link>
-              )
-            ))}
-          </div>
-
-          <div className="hidden items-center gap-5 md:flex">
-            <ThemeToggle />
-            <Button
-              onClick={handleCtaClick}
-              size="sm"
-              className="rounded-full bg-[#ffa24c] px-5 font-semibold text-[#0d2942] transition-all hover:bg-[#ffb36d] hover:shadow-[0_0_18px_rgba(255,162,76,0.4)] hover:-translate-y-0.5 cursor-pointer"
-            >
-              Install your system
-            </Button>
-          </div>
-
-          <div className="flex items-center gap-3 md:hidden">
-            <ThemeToggle />
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="rounded-full p-2 text-primary focus:outline-none hover:bg-primary/10 transition-colors cursor-pointer"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
+          <button ref={trigger} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="island-more" className="island-link order-last lg:order-none">
+            <span className="hidden items-center gap-2 lg:flex"><Roll>Solutions</Roll><span className={`island-plus ${open ? "is-open" : ""}`} aria-hidden="true" /></span>
+            <span className="flex items-center gap-2 lg:hidden"><span className="sr-only">{open ? "Close menu" : "Open menu"}</span><span className={`island-plus !h-5 !w-5 ${open ? "is-open" : ""}`} aria-hidden="true" /></span>
+          </button>
+          <div className="hidden items-center lg:flex">{links("island-link")}</div>
+          <ThemeButton className="lg:ml-auto" />
+          <Link href="/calculator" onClick={close} className="cta ml-2 hidden !px-5 !py-2.5 !text-sm sm:inline-flex">Build your bill</Link>
         </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="border-t border-border px-6 py-8 md:hidden">
-            <div className="flex flex-col gap-6 text-left">
-              {navItems.map((item) => (
-                item.type === "scroll" ? (
-                  <button
-                    key={item.name}
-                    type="button"
-                    onClick={() => handleNavClick(item)}
-                    className="font-display text-3xl text-foreground text-left transition-colors hover:text-primary cursor-pointer"
-                  >
-                    {item.name}
-                  </button>
-                ) : (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="font-display text-3xl text-foreground transition-colors hover:text-primary"
-                  >
-                    {item.name}
-                  </Link>
-                )
+        <div id="island-more" className={`island-more ${open ? "is-open" : ""}`} inert={!open}>
+          <div className="min-h-0 overflow-hidden">
+            <ul className="grid grid-cols-3 gap-x-1 px-3 pb-3 lg:grid-cols-6">
+              {SERVICES.map((s) => (
+                <li key={s.slug}><Link href={`/services/${s.slug}`} onClick={close} className="island-thing">
+                  {open && <Turntable slug={s.slug} eager className="turn-hover" />}<span>{s.name}</span>
+                </Link></li>
               ))}
-              <div className="mt-4 flex flex-col gap-3">
-                <Button
-                  onClick={handleCtaClick}
-                  className="rounded-full bg-[#ffa24c] font-semibold text-[#0d2942] hover:bg-[#ffb36d]"
-                >
-                  Install your system
-                </Button>
-              </div>
+            </ul>
+            <div className="flex flex-col border-t border-border px-5 pb-6 pt-4 text-3xl font-medium tracking-[-.04em] lg:hidden">
+              {links("py-1.5 text-left")}
+              <Link href="/calculator" onClick={close} className="py-1.5 text-left sm:hidden"><Roll>Build your bill</Roll></Link>
             </div>
           </div>
-        )}
+        </div>
+        <span className="island-trail" aria-hidden="true"><img src="/coast/scooter.webp" alt="" width={675} height={554} /></span>
       </nav>
     </header>
   );

@@ -1,36 +1,42 @@
 import React from "react"
-import type { Metadata } from 'next'
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Instrument_Serif, JetBrains_Mono, Mona_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
-import { SmoothScrollProvider } from '@/components/smooth-scroll'
+import { SITE } from '@/lib/seo'
 import './globals.css'
 
-const instrumentSans = Instrument_Sans({ 
+const monaSans = Mona_Sans({
   subsets: ["latin"],
-  variable: '--font-instrument'
+  axes: ["wdth"],
+  variable: '--font-mona'
 });
 
 const instrumentSerif = Instrument_Serif({ 
   subsets: ["latin"],
   weight: "400",
+  preload: false,
   variable: '--font-instrument-serif'
 });
 
 const jetbrainsMono = JetBrains_Mono({ 
   subsets: ["latin"],
+  preload: false,
   variable: '--font-jetbrains'
 });
 
 export const metadata: Metadata = {
-  title: 'FreeLanZZers Technologies | Commercial Operating System',
-  description: 'Install a Commercial Operating System that helps local businesses get discovered, convert demand, and automate repeat revenue.',
-  generator: 'v0.app',
+  metadataBase: new URL(SITE),
+  title: 'FreeLanZZers',
+  applicationName: 'FreeLanZZers',
   icons: {
-    icon: '/freelanzzers-emblem-dark.png',
-    shortcut: '/freelanzzers-emblem-dark.png',
-    apple: '/freelanzzers-emblem-dark.png',
+    icon: '/logo-dark.svg',
+    apple: '/apple-icon.png',
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#dfe9ec' }, { media: '(prefers-color-scheme: dark)', color: '#0f2130' }],
 }
 
 export default function RootLayout({
@@ -39,18 +45,16 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground transition-colors duration-300`}>
+    <html lang="en-IN" suppressHydrationWarning>
+      <body className={`${monaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem
-          disableTransitionOnChange={false}
+          disableTransitionOnChange
         >
-          <SmoothScrollProvider>
-            {children}
-          </SmoothScrollProvider>
-          <Analytics />
+          {children}
+          {process.env.VERCEL && <Analytics />}
         </ThemeProvider>
       </body>
     </html>

@@ -13,25 +13,25 @@
   --ice-blue: #eaf4f8;
 
   /* Semantic Theme Tokens (Light Mode - Crisp White Cards on Ice Blue Surface) */
-  --background: #eaf4f8;
-  --foreground: #0d2942;
-  --card: #ffffff;
-  --card-foreground: #0d2942;
+  --background: #edf2f3;
+  --foreground: #17334a;
+  --card: #f8fafa;
+  --card-foreground: #17334a;
   --popover: #ffffff;
-  --popover-foreground: #0d2942;
-  --primary: #2bb5d6;
-  --primary-foreground: #0d2942;
-  --secondary: #176fa6;
+  --popover-foreground: #17334a;
+  --primary: #8dbccb;
+  --primary-foreground: #17334a;
+  --secondary: #3b7393;
   --secondary-foreground: #ffffff;
-  --muted: #d9ebf2;
-  --muted-foreground: #486a82;
-  --accent: #2bb5d6;
-  --accent-foreground: #0d2942;
-  --destructive: #d85d62;
+  --muted: #dfe8eb;
+  --muted-foreground: #4a6577;
+  --accent: #8dbccb;
+  --accent-foreground: #17334a;
+  --destructive: #b5484d;
   --destructive-foreground: #ffffff;
-  --border: #c8dfe9;
-  --input: #d9ebf2;
-  --ring: #2bb5d6;
+  --border: #cbd8dd;
+  --input: #dfe8eb;
+  --ring: #5b93ae;
   --chart-1: #2bb5d6;
   --chart-2: #176fa6;
   --chart-3: #0d2942;
@@ -46,29 +46,36 @@
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #c8dfe9;
   --sidebar-ring: #2bb5d6;
+  /* Cyan is too pale for text on ice blue, so links use digital blue by day */
+  --link: #2d6886;
+  --sky: #dfe9ec;
+  --sea: #8fbccb;
+  --sea-deep: #6fa3b8;
+  --sand: #f3ecdd;
+  --road: #dfd3bb;
 }
 
 .dark {
   /* Semantic Theme Tokens (Dark Mode - Deep Navy Surface Foundation) */
-  --background: #071a2b;
-  --foreground: #eaf4f8;
-  --card: #0d2942;
-  --card-foreground: #eaf4f8;
-  --popover: #0d2942;
-  --popover-foreground: #eaf4f8;
-  --primary: #2bb5d6;
-  --primary-foreground: #071a2b;
-  --secondary: #176fa6;
+  --background: #0e1c28;
+  --foreground: #e6edef;
+  --card: #14283a;
+  --card-foreground: #e6edef;
+  --popover: #14283a;
+  --popover-foreground: #e6edef;
+  --primary: #8dbccb;
+  --primary-foreground: #0e1c28;
+  --secondary: #3b7393;
   --secondary-foreground: #ffffff;
-  --muted: #0f3352;
-  --muted-foreground: #8bb1c7;
-  --accent: #2bb5d6;
-  --accent-foreground: #071a2b;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #1a4366;
-  --input: #0f3352;
-  --ring: #2bb5d6;
+  --muted: #1a3245;
+  --muted-foreground: #9bb1be;
+  --accent: #8dbccb;
+  --accent-foreground: #0e1c28;
+  --destructive: #ee8285;
+  --destructive-foreground: #0e1c28;
+  --border: #27435a;
+  --input: #1a3245;
+  --ring: #8dbccb;
   --chart-1: #2bb5d6;
   --chart-2: #176fa6;
   --chart-3: #8bb1c7;
@@ -82,31 +89,17 @@
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #1a4366;
   --sidebar-ring: #2bb5d6;
-}
-
-/* Smooth Page-wide Theme Transitions */
-html,
-body {
-  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-header,
-nav,
-section,
-article,
-footer,
-.bg-card,
-.bg-background,
-.border-border {
-  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --link: #93c3d2;
+  --sky: #0f2130;
+  --sea: #1c465c;
+  --sea-deep: #14364a;
+  --sand: #1b3040;
+  --road: #284355;
 }
 
 @theme inline {
-  --font-sans: var(--font-instrument), 'Instrument Sans', system-ui, sans-serif;
+  --color-link: var(--link);
+  --font-sans: var(--font-mona), 'Mona Sans', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
   --font-display: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
   --color-deep-navy: #0d2942;
@@ -158,17 +151,6 @@ footer,
   50% { transform: translate3d(8px, -14px, 0); opacity: .8; }
 }
 
-.scroll-motion {
-  --scroll-progress: 0;
-  transform: translate3d(0, calc(var(--scroll-progress) * -44px), 0);
-  transition: transform 80ms linear;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-motion { transform: none; transition: none; }
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -176,9 +158,19 @@ footer,
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    scroll-behavior: smooth;
-  }
+  ::selection { background: #e3b48a; color: #17334a; }
+}
+
+@layer components {
+  .cta { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-foreground px-6 py-3.5 text-[15px] font-medium text-background transition-colors hover:bg-[#e3b48a] hover:text-[#17334a] disabled:pointer-events-none disabled:opacity-60; }
+  .cta-quiet { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full border border-foreground/25 px-6 py-3.5 text-[15px] font-medium transition-colors hover:border-foreground; }
+  .field { @apply w-full rounded-xl border border-border bg-background px-4 py-3 text-[15px] text-foreground placeholder:text-muted-foreground focus:border-link focus:outline-none focus:ring-2 focus:ring-link/25; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-link hover:text-link disabled:pointer-events-none disabled:opacity-60; }
+  .btn-main { @apply border-transparent bg-[#e3b48a] text-[#17334a] hover:border-transparent hover:bg-[#ebc5a3] hover:text-[#17334a]; }
+  .btn-bad { @apply text-destructive hover:border-destructive hover:text-destructive; }
+  .panel { @apply rounded-2xl border border-border bg-card p-6 sm:p-7; }
+  .big { @apply text-[clamp(2.5rem,5.6vw,5.4rem)] font-medium leading-[1] tracking-[-.045em] text-balance; font-stretch: 108%; }
+  .wrap { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14; }
 }
 
 @layer utilities {
@@ -293,19 +285,179 @@ footer,
   }
 }
 
-/* Lenis Smooth Scrolling */
-html.lenis, html.lenis body {
-  height: auto;
+/* The bill: every price on this site is printed on one */
+.bill {
+  --notch: 7px;
+  background: #f7f3e9;
+  color: #0d2942;
+  font-family: var(--font-jetbrains), monospace;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--notch) * 2) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--notch)) no-repeat;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--notch) * 2) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--notch)) no-repeat;
 }
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+.printing { animation: print 0.9s steps(14, end); }
+@keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+.settle { animation: settle 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes settle { from { opacity: 0; transform: translateY(10px); } }
+
+/* This typeface's fixed-width digits have slashed zeros, which look wrong in prices. */
+.tabular-nums { font-variant-numeric: normal !important; }
+
+/* A service object. The picture is 16 views in a row, and scrolling past turns it. */
+.turn { display: block; aspect-ratio: 1; overflow: hidden; }
+.turn img { display: block; width: 1600%; max-width: none; height: 100%; transform: translateX(-50%); }
+
+/* The navbar ---------------------------------------------------------------- */
+.island-wrap { position: fixed; inset: 26px 0 auto; z-index: 50; display: flex; justify-content: center; padding-inline: 14px; pointer-events: none; }
+.island { position: relative; pointer-events: auto; width: 100%; container-type: inline-size; border-radius: 32px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 9%, transparent), 0 14px 34px -16px rgb(18 42 60 / .38); }
+@media (min-width: 1024px) { .island { width: 56rem; } }
+.island-link { display: inline-flex; align-items: center; height: 44px; padding-inline: 14px; border-radius: 22px; font-size: 15px; cursor: pointer; transition: background-color .25s; }
+.island-link:hover, .island-link[aria-expanded="true"], .island-link[aria-current] { background: color-mix(in srgb, var(--primary) 26%, transparent); }
+.roll { display: inline-grid; overflow: hidden; line-height: 1.35; }
+.roll > span { grid-area: 1 / 1; transition: transform .38s cubic-bezier(.3, .9, .3, 1); }
+.roll > span + span { transform: translateY(105%); }
+:is(a, button):hover > .roll > span, :is(a, button):hover > span > .roll > span { transform: translateY(-105%); }
+:is(a, button):hover > .roll > span + span, :is(a, button):hover > span > .roll > span + span { transform: none; }
+.island-plus { position: relative; width: 11px; height: 11px; transition: transform .35s cubic-bezier(.3, .9, .3, 1); }
+.island-plus::before, .island-plus::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; border-radius: 1px; background: currentColor; }
+.island-plus::after { transform: rotate(90deg); }
+.island-plus.is-open { transform: rotate(135deg); }
+.island-more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s cubic-bezier(.3, .9, .3, 1), visibility .4s; }
+.island-more.is-open { grid-template-rows: 1fr; visibility: visible; }
+.island-thing { display: block; border-radius: 22px; padding: 4px 6px 14px; text-align: center; font-size: 14px; font-weight: 500; transition: background-color .25s; }
+.island-thing:hover, .island-thing:focus-visible { background: color-mix(in srgb, var(--primary) 26%, transparent); }
+.island-trail { position: absolute; left: 26px; right: 26px; bottom: calc(100% - 3px); pointer-events: none; }
+.island-trail img { width: 32px; height: auto; display: none; }
+
+/* Day and night ------------------------------------------------------------- */
+.porthole { position: relative; flex: none; width: 66px; height: 40px; overflow: hidden; border-radius: 20px; cursor: pointer; background: #cfe2e8; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--foreground) 14%, transparent); transition: background-color .5s; }
+.dark .porthole { background: #0b1a27; }
+.porthole-sun, .porthole-moon { position: absolute; top: 8px; left: 13px; width: 17px; height: 17px; border-radius: 50%; transition: transform .7s cubic-bezier(.4, .1, .2, 1); }
+.porthole-sun { background: #e39a5c; }
+.porthole-moon { left: 37px; background: #0b1a27; box-shadow: inset 5px -3px 0 0 #f3ecdd; transform: translateY(32px); }
+.dark .porthole-sun { transform: translateY(32px); }
+.dark .porthole-moon { transform: none; }
+.porthole-sea { position: absolute; bottom: 0; left: 0; width: 150%; height: 15px; fill: #5e94ab; transition: transform .6s, fill .5s; }
+.porthole:hover .porthole-sea { transform: translateX(-24px); }
+.dark .porthole-sea { fill: #2b5e78; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* The coast ----------------------------------------------------------------- */
+/* --n is how wide one stop is, in hundredths of the screen. The shore travels 6.5 stops and half a screen. */
+.coast { --n: 100; --pan: calc(6.5 * var(--n) + 50); position: relative; }
+@media (min-width: 768px) { .coast { --n: 72; } }
+.coast-start { position: absolute; top: 100svh; }
+.coast-view { position: relative; overflow: clip; background: linear-gradient(var(--sky), var(--background) 46svh); }
+.coast-sky { position: absolute; inset: 0 0 auto; height: 47svh; }
+.coast-clouds, .coast-boats { position: absolute; inset: 0; width: 230vw; }
+.dark .coast-clouds { opacity: .16; }
+.dark :is(.coast-boats, .coast-town, .coast-front, .coast-thing) img { filter: brightness(.82); }
+.coast-sun { position: absolute; left: 84vw; top: 17svh; width: clamp(5rem, 11vw, 11rem); aspect-ratio: 1; border-radius: 50%; background: #ebbd92; }
+.dark .coast-road::after { opacity: .3; }
+.dark .coast-sun { background: #f3ecdd; box-shadow: inset -1.6vw -.8vw 0 #cfd3cf; }
+.coast-sea { position: absolute; inset: 45svh 0 auto; height: 24svh; background: linear-gradient(var(--sea), var(--sea-deep)); }
+.coast-sand { position: absolute; inset: 66svh 0 0; background: var(--sand); }
+.coast-road { position: absolute; inset: auto 0 0; height: 9svh; background: var(--road); }
+.coast-road::after { content: ""; position: absolute; inset: 48% 0 auto; height: 3px; background: repeating-linear-gradient(90deg, #fffdf6 0 46px, transparent 46px 92px); }
+.coast-land { position: relative; }
+.coast-hello { position: relative; z-index: 2; height: 100svh; padding: clamp(6.2rem, 15svh, 11rem) 20px 0; }
+.coast-hello h1 { font-size: min(16.5vw, 20svh); line-height: .86; letter-spacing: -.06em; font-stretch: 112%; margin-left: -.05em; }
+.coast-hello p { max-width: 21rem; margin: 1.6rem 0 1.5rem; font-size: 1.125rem; line-height: 1.5; }
+@media (min-width: 640px) { .coast-hello { padding-inline: 32px; } .coast-hello h1 { font-size: clamp(3.5rem, min(11vw, 20svh), 12rem); } }
+@media (min-width: 1024px) { .coast-hello { padding-inline: 56px; } }
+.coast-town { position: absolute; z-index: 1; top: 0; left: 24vw; width: 78vw; height: 93svh; pointer-events: none; }
+@media (min-width: 768px) { .coast-town { left: 48vw; width: 50vw; } }
+.coast-stops { position: relative; display: grid; gap: 3rem 1.5rem; padding: 3rem 20px 14svh; }
+@media (min-width: 640px) { .coast-stops { grid-template-columns: 1fr 1fr; padding-inline: 32px; } }
+.coast-stop { text-align: center; }
+.coast-name { font-size: 2.6rem; line-height: .95; letter-spacing: -.055em; font-stretch: 110%; }
+.coast-name a { position: relative; border-radius: 12px; transition: color .25s; }
+.coast-name a:hover { color: var(--link); }
+.coast-price { margin-top: .7rem; font-size: 1.1rem; }
+.coast-price strong { font-weight: 600; }
+.coast-thing { width: min(100%, 24rem); margin: -1rem auto 0; }
+.coast-end .cta { margin-top: 1.4rem; }
+.coast-front { display: none; }
+.coast-plane { position: absolute; z-index: 3; top: 49svh; left: 70vw; width: clamp(5.5rem, 12vw, 12rem); pointer-events: none; }
+.coast-scooter { position: absolute; z-index: 4; top: calc(97svh - clamp(5rem, min(21svh, 28vw), 12rem)); left: 7vw; height: clamp(5rem, min(21svh, 28vw), 12rem); pointer-events: none; }
+.coast-scooter img { height: 100%; width: auto; max-width: none; }
+
+/* Things that cross the page ------------------------------------------------ */
+.sheet { display: block; border-radius: 14px; overflow: hidden; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fly-in { animation: fly-in 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+  .ride-in { animation: ride-in 2s cubic-bezier(.15, .7, .2, 1) both; }
+  .island { animation: drop .7s cubic-bezier(.2, .9, .3, 1) both; }
+
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+    .island-trail { animation: trail linear both; animation-timeline: scroll(root); }
+    .island-trail img { display: block; }
+
+    .turn img { animation: turn steps(16, jump-none) both; animation-timeline: view(); animation-range: cover 5% cover 95%; }
+    .turn-hover img { animation: none; transition: transform .7s steps(15); }
+    a:is(:hover, :focus-visible) > .turn-hover img { transform: translateX(-93.75%); }
+
+    /* The ride */
+    .coast { height: calc(100svh + var(--pan) * .62vw); view-timeline: --coast block; }
+    .coast-start { top: calc((50 + var(--n) * .5) * .62vw); }
+    .coast-view { position: sticky; top: 0; height: 100svh; }
+    .coast-land { position: absolute; inset: 0 auto 0 0; width: calc((var(--pan) + 100) * 1vw); }
+    .coast-hello { position: absolute; inset: 0 auto auto 0; width: 100vw; }
+    .coast-stops { display: block; position: absolute; inset: 0; padding: 0; }
+    .coast-stop { --at: calc((50 + var(--n) * (var(--i) + .5)) / var(--pan) * 100%); position: absolute; top: 0; height: 100%; width: calc(var(--n) * 1vw); left: calc((100 + var(--n) * var(--i)) * 1vw); }
+    .coast-name { margin-top: clamp(6rem, 14svh, 9rem); font-size: clamp(2.6rem, min(10.6vw, 17svh), 4.6rem); white-space: nowrap; }
+    @media (min-width: 768px) { .coast-name { font-size: min(8.2vw, 17svh); } }
+    .coast-price { font-size: clamp(1.05rem, 1.6vw, 1.5rem); }
+    .coast-end .coast-price { margin-inline: auto; max-width: 24rem; }
+    .coast-thing { position: absolute; bottom: 6svh; left: 50%; width: min(60svh, 96vw); margin: 0; translate: -50% 0; }
+    .coast-front { display: block; position: absolute; z-index: 5; inset: auto 0 -7svh; height: 0; }
+
+    .coast :is(.coast-land, .coast-clouds, .coast-boats, .coast-front, .coast-sun, .coast-plane, .coast-scooter, .coast-name, .coast-price, .coast-thing img, .coast-hello h1) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --coast; animation-range: contain 0% contain 100%; }
+    .coast-land { animation-name: pan; }
+    .coast-clouds { animation-name: pan-clouds; }
+    .coast-boats { animation-name: pan-boats; }
+    .coast-front { animation-name: pan-front; }
+    .coast-sun { animation-name: sun; }
+    .coast-plane { animation-name: plane; }
+    .coast-scooter { animation-name: scooter; }
+    .coast .coast-hello h1 { animation-name: leave; animation-range: contain 0% contain 14%; }
+    .coast .coast-stop :is(.coast-name, .coast-price) { animation-name: cross; animation-range: contain calc(var(--at) - 13%) contain calc(var(--at) + 13%); }
+    .coast-price { --far: 22vw; }
+    .coast .coast-stop.coast-end :is(.coast-name, .coast-price) { animation-name: arrive; animation-range: contain 87% contain 100%; }
+    .coast .coast-thing img { animation-name: turn; animation-timing-function: steps(16, jump-none); animation-range: contain calc(var(--at) - 15%) contain calc(var(--at) + 15%); }
+
+    /* Everything after it */
+    .from-left, .from-right { animation: from linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .from-left { --from: -62vw; --tilt: -7deg; }
+    .from-right { --from: 62vw; --tilt: 7deg; }
+    .row-left, .row-right { animation: row linear both; animation-timeline: view(); }
+    .row-left { --a: 7vw; --b: -19vw; }
+    .row-right { --a: -19vw; --b: 7vw; }
+    .cross-page { animation: cross-page linear both; animation-timeline: view(); animation-range: entry 20% exit 60%; }
+  }
 }
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
+@keyframes turn { from { transform: translateX(0); } to { transform: translateX(-93.75%); } }
+@keyframes fly-in { from { transform: translate(-90vw, 16svh) rotate(-16deg); } 70% { transform: translate(2vw, -3svh) rotate(-7deg); } to { transform: rotate(-4deg); } }
+@keyframes ride-in { from { transform: translateX(-60vw); } }
+@keyframes drop { from { transform: translateY(-120px); } }
+@keyframes trail { from { transform: translateX(0); } to { transform: translateX(calc(100cqw - 84px)); } }
+@keyframes pan { to { transform: translate3d(calc(var(--pan) * -1vw), 0, 0); } }
+@keyframes pan-clouds { to { transform: translate3d(-95vw, 0, 0); } }
+@keyframes pan-boats { to { transform: translate3d(-128vw, 0, 0); } }
+@keyframes pan-front { to { transform: translate3d(calc(var(--pan) * -1.6vw), 0, 0); } }
+@keyframes sun { 11% { transform: translate(-8vw, 19svh); } to { transform: translate(-78vw, 21svh); } }
+@keyframes plane { 14% { transform: translate(50vw, -14svh) rotate(-10deg); } 15% { transform: translate(-100vw, -8svh) rotate(-2deg); } 48% { transform: translate(50vw, -13svh) rotate(-8deg); } 49% { transform: translate(-100vw, -8svh) rotate(-2deg); } 100% { transform: translate(4vw, -8svh) rotate(-6deg); } }
+@keyframes scooter { 12% { transform: translateX(4vw) rotate(-2deg); } to { transform: translateX(min(58vw, 100vw - 7vw - 13rem)); } }
+@keyframes leave { to { transform: translateX(-34vw); } }
+@keyframes cross { from { transform: translateX(var(--far, 44vw)); } to { transform: translateX(calc(var(--far, 44vw) * -1)); } }
+@keyframes arrive { from { transform: translateX(50vw); } }
+@keyframes from { from { transform: perspective(1200px) translateX(var(--from)) rotateY(var(--tilt)) rotate(var(--tilt)); } }
+@keyframes row { from { transform: translateX(var(--a)); } to { transform: translateX(var(--b)); } }
+@keyframes cross-page { from { transform: translateX(-30vw); } to { transform: translateX(105vw); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .printing, .settle { animation: none; }
+  .sheet, .roll > span, .island-more, .island-plus, .porthole *, .turn-hover img { transition: none; }
 }

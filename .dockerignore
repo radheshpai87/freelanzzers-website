@@ -3,3 +3,9 @@
 .env*.local
 *.log
 .next/cache
+
+data
+.env
+
+# Personal files that must not go public with the site
+public/*.pdf

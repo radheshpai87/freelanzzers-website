@@ -223,7 +223,7 @@ export function LaunchConsole() {
         {/* Emblem */}
         <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#071a2b] border border-[#176fa6]/50 shadow-[0_0_25px_rgba(43,181,214,0.25)]">
           <img
-            src="/freelanzzers-emblem-dark.png"
+            src="/freelanzzers-emblem-dark.webp"
             alt="FreeLanZZers emblem"
             className="h-10 w-10 object-contain"
           />
