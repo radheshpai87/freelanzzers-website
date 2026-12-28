@@ -2,10 +2,11 @@
 .git
 .env*.local
 *.log
-.next/cache
+.next
 
 data
 .env
+!.env.example
 
 # Personal files that must not go public with the site
 public/*.pdf

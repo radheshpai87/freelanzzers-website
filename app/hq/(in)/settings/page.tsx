@@ -9,7 +9,7 @@ import { mailOn, whatsappOn } from "@/lib/server/messages";
 import { providerOn } from "@/lib/server/oauth";
 import { gstPercent } from "@/lib/server/store";
 import { hasClaude } from "@/lib/server/think";
-import { ROOT_DOMAIN } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 export default async function Settings() {
   await requireUser("hq");
@@ -21,7 +21,7 @@ export default async function Settings() {
     ["Email", mailOn(), "The same by email, plus the morning briefing and password links.", "SMTP_URL and MAIL_FROM"],
     ["Google sign-in", providerOn("google"), "Scouts and developers sign in with one tap.", "GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET"],
     ["GitHub sign-in", providerOn("github"), "Developers can only join with it, and their projects are read from there.", "GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET"],
-    ["Website address", Boolean(ROOT_DOMAIN), "Links in messages open on your own domain.", "NEXT_PUBLIC_ROOT_DOMAIN"],
+    ["Website address", Boolean(SITE_URL), "Links in messages open on your own address.", "NEXT_PUBLIC_ROOT_DOMAIN or NEXT_PUBLIC_SITE_URL"],
   ];
   return (
     <>

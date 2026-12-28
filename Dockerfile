@@ -1,4 +1,13 @@
-# Build first with `pnpm build`. This only packages the result.
+FROM node:22-alpine AS builder
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm install -g pnpm@10
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY . .
+ARG NEXT_PUBLIC_ROOT_DOMAIN NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_PHONE NEXT_PUBLIC_EMAIL
+RUN pnpm build
+
 FROM node:22-alpine AS runner
 WORKDIR /app
 
@@ -11,9 +20,9 @@ ENV DATA_DIR=/app/data
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs \
   && mkdir /app/data && chown nextjs:nodejs /app/data
 
-COPY public ./public
-COPY --chown=nextjs:nodejs .next/standalone ./
-COPY --chown=nextjs:nodejs .next/static ./.next/static
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs
 

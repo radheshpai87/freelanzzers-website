@@ -24,7 +24,8 @@ Data is one SQLite file in `data/`. Delete that folder to start again.
 
 1. Point `freelanzzers.in`, `scout.`, `dev.` and `hq.` at the server, with https.
 2. Copy `.env.example` to `.env` and set `NEXT_PUBLIC_ROOT_DOMAIN=freelanzzers.in`.
-3. `pnpm build && docker compose up -d --build`
+   To use one address without subdomains, set `NEXT_PUBLIC_SITE_URL=https://…` instead. The portals are then at `/scout`, `/dev` and `/hq`.
+3. `docker compose up -d --build`. To update later: `git pull && docker compose up -d --build`.
 4. Open `hq.freelanzzers.in`. The setup code is in `docker compose exec web cat /app/data/setup-code.txt`.
 
 It needs a server with a disk that stays, so not Vercel. The proxy in front must pass on the `Host` header and set
