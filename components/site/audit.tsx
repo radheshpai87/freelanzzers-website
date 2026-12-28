@@ -89,9 +89,9 @@ export function Audit() {
         )}
         {done && (
           <div className="settle mt-8">
-            <h2 className="text-2xl font-medium tracking-tight">Get the full audit, free</h2>
-            <p className="mb-5 mt-2 text-muted-foreground">A person from our team looks at your shop online and shares what they find.</p>
-            <EnquiryForm source="audit" category={category} service={plan[0]?.[0]} button="Send for a free audit"
+            <h2 className="text-2xl font-medium tracking-tight">Talk it through, free</h2>
+            <p className="mb-5 mt-2 text-muted-foreground">A person from our team looks at your business and tells you what they would change.</p>
+            <EnquiryForm source="audit" category={category} service={plan[0]?.[0]} button="Ask for a free consultation"
               details={`Audit: ${good} of ${QUESTIONS.length} in place.${gaps.length ? ` Missing: ${gaps.map((g) => g.area).join(", ")}.` : ""}`} />
           </div>
         )}

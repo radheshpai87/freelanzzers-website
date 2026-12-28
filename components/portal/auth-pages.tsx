@@ -15,7 +15,7 @@ import { hasGithub, type Role } from "@/lib/server/store";
 import { publicUrl, SKILLS } from "@/lib/site";
 
 const COPY: Record<Role, { title: string; text: string }> = {
-  scout: { title: "Bring a shop. Earn.", text: "Introduce a business near you. We build it, you earn." },
+  scout: { title: "Bring a shop. Earn.", text: "Introduce a business near you. We solve their problem, you earn." },
   dev: { title: "Real shops. Real pay.", text: "Show us your best work. Once you are in, pick your own." },
   hq: { title: "You decide.", text: "Leads, projects, people and payouts in one place." },
 };

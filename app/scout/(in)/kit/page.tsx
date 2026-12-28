@@ -13,7 +13,7 @@ export default async function Kit() {
       <div className="space-y-4">
         {[
           ["In the shop", "How do you make bills and check stock today? If I could show you today's sales on your phone, would ten minutes this week be all right?"],
-          ["On WhatsApp", "Hello, I am a scout with FreeLanZZers. We set up billing, booking and websites for local shops, with training for your staff. Can we do a free audit of your business? It takes ten minutes and costs nothing."],
+          ["On WhatsApp", "Hello, I am a scout with FreeLanZZers. We are an AI consultancy for local businesses: we find what slows a shop down, set up the solution and train your staff. Can we give you a free consultation? It takes ten minutes and costs nothing."],
           ["When they say it is expensive", "You pay half the start-up amount to begin. The other half is due only after 10 real customer transactions have gone through."],
         ].map(([when, line]) => <div key={when}><h3 className="font-medium">{when}</h3><CopyBox text={line} /></div>)}
       </div>
@@ -33,8 +33,8 @@ export default async function Kit() {
       </div>
       <p className="mt-3 text-sm text-muted-foreground">Prices exclude GST. You also earn 2 to 4% of the monthly bill for the first six months.</p>
       <div className="mt-12 grid gap-5 md:grid-cols-2">
-        <div className="panel"><h2 className="text-2xl font-medium tracking-tight">You can promise</h2><ul className="mt-4 list-disc space-y-2 pl-5"><li>Set-up, data import and staff training are included</li><li>Updates, backups and support are in the monthly bill</li><li>A free audit before they decide</li><li>Scope and price in writing before any payment</li></ul></div>
-        <div className="panel"><h2 className="text-2xl font-medium tracking-tight">Never promise</h2><ul className="mt-4 list-disc space-y-2 pl-5"><li>A first place on Google, or any sales number</li><li>A discount or a delivery date HQ has not agreed</li><li>That any printer or scanner will work before we check it</li><li>That our clinic software meets a healthcare standard</li></ul></div>
+        <div className="panel"><h2 className="text-2xl font-medium tracking-tight">You can promise</h2><ul className="mt-4 list-disc space-y-2 pl-5"><li>Set-up, data import and staff training are included</li><li>Updates, backups and support are in the monthly bill</li><li>A free consultation before they decide</li><li>Scope and price in writing before any payment</li></ul></div>
+        <div className="panel"><h2 className="text-2xl font-medium tracking-tight">Never promise</h2><ul className="mt-4 list-disc space-y-2 pl-5"><li>A first place on Google, or any sales number</li><li>A discount or a delivery date HQ has not agreed</li><li>That any printer or scanner will work before we check it</li><li>That our clinic solution meets a healthcare standard</li></ul></div>
       </div>
     </>
   );

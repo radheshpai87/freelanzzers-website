@@ -11,7 +11,7 @@ import { SERVICES } from "@/lib/catalog";
 
 const items = [
   { name: "Our work", href: "/work" },
-  { name: "Free audit", href: "/audit" },
+  { name: "Prices", href: "/calculator" },
   { name: "Join us", to: "join" },
 ];
 /** The word rolls over like a price flap. */
@@ -53,7 +53,7 @@ export function Navigation() {
           </button>
           <div className="hidden items-center lg:flex">{links("island-link")}</div>
           <ThemeButton className="lg:ml-auto" />
-          <Link href="/calculator" onClick={close} className="cta ml-2 hidden !px-5 !py-2.5 !text-sm sm:inline-flex">Build your bill</Link>
+          <Link href="/audit" onClick={close} className="cta ml-2 hidden !px-5 !py-2.5 !text-sm sm:inline-flex">Free consultation</Link>
         </div>
         <div id="island-more" className={`island-more ${open ? "is-open" : ""}`} inert={!open}>
           <div className="min-h-0 overflow-hidden">
@@ -66,7 +66,7 @@ export function Navigation() {
             </ul>
             <div className="flex flex-col border-t border-border px-5 pb-6 pt-4 text-3xl font-medium tracking-[-.04em] lg:hidden">
               {links("py-1.5 text-left")}
-              <Link href="/calculator" onClick={close} className="py-1.5 text-left sm:hidden"><Roll>Build your bill</Roll></Link>
+              <Link href="/audit" onClick={close} className="py-1.5 text-left sm:hidden"><Roll>Free consultation</Roll></Link>
             </div>
           </div>
         </div>

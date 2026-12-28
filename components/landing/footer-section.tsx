@@ -17,7 +17,7 @@ export function FooterSection() {
         <div className="grid gap-12 pb-20 pt-14 lg:grid-cols-[1.2fr_1.8fr]">
           <div>
             <div className="flex items-center gap-3"><Logo onDark className="h-7" /><span className="text-xl font-semibold tracking-tight">FreeLanZZers</span></div>
-            <p className="mt-8 max-w-[13ch] text-4xl font-medium leading-[1.02] tracking-[-.04em] lg:text-5xl">Your shop’s tech team.</p>
+            <p className="mt-8 max-w-[13ch] text-4xl font-medium leading-[1.02] tracking-[-.04em] lg:text-5xl">AI advice, next door.</p>
             {(CONTACT.phone || CONTACT.email) && (
               <p className="mt-6 space-y-1">
                 {CONTACT.phone && <a href={`tel:${CONTACT.phone}`} className={`block ${link}`}>{CONTACT.phone}</a>}
@@ -34,8 +34,8 @@ export function FooterSection() {
               <h2 className="mb-4 font-semibold">Get started</h2>
               <ul className="space-y-3">
                 <li><Link href="/work" className={link}>Our work</Link></li>
-                <li><Link href="/audit" className={link}>Free audit</Link></li>
-                <li><Link href="/calculator" className={link}>Build your bill</Link></li>
+                <li><Link href="/audit" className={link}>Free consultation</Link></li>
+                <li><Link href="/calculator" className={link}>Work out a price</Link></li>
                 <li><ScrollLink to="pricing" className={link}>All prices</ScrollLink></li>
                 <li><ScrollLink to="process" className={link}>How we work</ScrollLink></li>
               </ul>

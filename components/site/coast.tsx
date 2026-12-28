@@ -19,7 +19,7 @@ const Palm = ({ after, flip }: { after: number; flip?: boolean }) => (
  */
 export function Coast() {
   return (
-    <section className="coast" aria-label="What we make and what it costs">
+    <section className="coast" aria-label="Problems we solve and what it costs">
       <span id="solutions" className="coast-start" /><span id="pricing" className="coast-start" />
       <RideFocus />
       <div className="coast-view">
@@ -47,11 +47,11 @@ export function Coast() {
             <span className="coast-road"><Pic name="scooter" w={675} h={554} className="coast-passing cross-page" /></span>
           </div>
           <div className="coast-hello">
-            <h1 className="font-medium">Software<br />for shops.</h1>
-            <p>Billing, bookings and websites, set up for you in Mangaluru and Kannur.</p>
+            <h1 className="font-medium">AI advice<br />for shops.</h1>
+            <p>We are an AI consultancy in Mangaluru and Kannur. Tell us what slows you down. We find the answer and set it up.</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/calculator" className="cta">Build your bill <ArrowRight className="h-4 w-4" /></Link>
-              <Link href="/work" className="cta-quiet bg-background/60">Try the demos</Link>
+              <Link href="/audit" className="cta">Free consultation <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/work" className="cta-quiet bg-background/60">See our work</Link>
             </div>
           </div>
           <div className="coast-town" aria-hidden="true">
@@ -62,15 +62,15 @@ export function Coast() {
           <ul className="coast-stops">
             {SERVICES.map((s, i) => (
               <li key={s.slug} className="coast-stop" style={{ "--i": i } as React.CSSProperties} data-stop={i}>
-                <h2 className="coast-name font-medium"><Link href={`/services/${s.slug}`}>{s.name}</Link></h2>
-                <p className="coast-price"><strong>{inr(s.monthly)}</strong> a month <span aria-hidden="true">·</span> {inr(s.startup)} to start</p>
+                <h2 className="coast-name font-medium"><Link href={`/services/${s.slug}`}>{s.problem}</Link></h2>
+                <p className="coast-price"><strong>{s.name}</strong><br />{inr(s.monthly)} a month <span aria-hidden="true">·</span> {inr(s.startup)} to start</p>
                 <Turntable slug={s.slug} className="coast-thing" />
               </li>
             ))}
             <li className="coast-stop coast-end" style={{ "--i": 6 } as React.CSSProperties} data-stop={6}>
-              <h2 className="coast-name font-medium">Pick yours.</h2>
-              <p className="coast-price">Before GST. Hardware, payment and WhatsApp fees at actual cost.</p>
-              <Link href="/calculator" className="cta">See your total <ArrowRight className="h-4 w-4" /></Link>
+              <h2 className="coast-name font-medium">Something else?</h2>
+              <p className="coast-price">Ask us. The first talk is free. Prices are before GST, with hardware, payment and WhatsApp fees at actual cost.</p>
+              <Link href="/audit" className="cta">Free consultation <ArrowRight className="h-4 w-4" /></Link>
             </li>
           </ul>
         </div>

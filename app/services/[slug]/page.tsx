@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { seo, SITE, siteUrl } from "@/lib/seo";
 import { findService, inr, perDay, SERVICES, yearOne } from "@/lib/catalog";
 
-const TITLES = { pos: "Billing & POS software", supermarket: "Supermarket software", restaurant: "Restaurant software", clinic: "Clinic software", website: "Business websites", seo: "Local SEO & automation" };
+const TITLES = { pos: "Billing & POS solution", supermarket: "Supermarket solution", restaurant: "Restaurant solution", clinic: "Clinic solution", website: "Business websites", seo: "Local SEO & automation" };
 
 type Props = { params: Promise<{ slug: string }> };
 export const generateStaticParams = () => SERVICES.map((s) => ({ slug: s.slug }));
@@ -41,8 +41,8 @@ export default async function ServicePage({ params }: Props) {
             <p className="mt-7 max-w-2xl text-xl leading-relaxed text-foreground/85">{s.short}</p>
             <p className="mt-3 text-muted-foreground">For {s.who.charAt(0).toLowerCase() + s.who.slice(1)}.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/calculator?for=${s.slug}`} className="cta">Build this bill <ArrowRight className="h-4 w-4" /></Link>
-              <Link href="/audit" className="cta-quiet">Get a free audit</Link>
+              <Link href="/audit" className="cta">Free consultation <ArrowRight className="h-4 w-4" /></Link>
+              <Link href={`/calculator?for=${s.slug}`} className="cta-quiet">Work out the price</Link>
             </div>
           </div>
           <Turntable slug={s.slug} eager className="mx-auto w-full max-w-[26rem]" />
@@ -94,7 +94,8 @@ export default async function ServicePage({ params }: Props) {
         <h2 className="text-4xl font-medium tracking-[-.04em] sm:text-5xl">Good to know</h2>
         <div className="mt-8 border-t border-border">
           {[
-            [`How much does ${TITLES[s.slug].toLowerCase()} cost?`, `${inr(s.startup)} to start, then ${inr(s.monthly)} a month, before GST. The first year comes to ${inr(yearOne(s))}. The monthly amount covers hosting, updates, backups and support.`],
+            ["What does it cost?", `${inr(s.startup)} to start, then ${inr(s.monthly)} a month, before GST. The first year comes to ${inr(yearOne(s))}. The monthly amount covers hosting, updates, backups and support.`],
+            ["Is this the right answer for my business?", "That is what the free consultation is for. We look at how you work first. If something simpler would do, we will say so."],
             ["When do I pay?", "Half of the start-up amount when we begin. The other half is due only after 10 real sales have gone through your system."],
             ["Do I need new hardware?", "We check what you already have on the first visit. If you need a scanner, printer or tablet, you pay its actual cost."],
             ["Where do you work?", "In Mangaluru, Dakshina Kannada, Kannur and Kozhikode. We set it up with you and train your staff."],

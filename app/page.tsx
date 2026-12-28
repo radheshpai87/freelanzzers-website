@@ -12,19 +12,19 @@ import { CONTACT, portalUrl } from "@/lib/site";
 import { WORK } from "@/lib/work";
 
 export const metadata = seo({
-  title: "Billing software & websites in Mangaluru | FreeLanZZers", path: "/",
-  description: "Billing, supermarket, restaurant and clinic software, websites and SEO for local businesses in Mangaluru and Kannur. From ₹599 a month, set up for you.",
+  title: "AI consultancy for shops in Mangaluru | FreeLanZZers", path: "/",
+  description: "AI consultancy for shops, restaurants and clinics in Mangaluru and Kannur. Tell us the problem: we advise you, set up the solution and look after it.",
 });
 const COMPANY = {
   "@type": "ProfessionalService", "@id": `${SITE}/#company`, name: "FreeLanZZers", legalName: "FreeLanZZers Technologies", url: SITE, logo: `${SITE}/freelanzzers-emblem-dark.webp`, image: `${SITE}/og/home.jpg`,
-  description: "Software, websites and local SEO for shops, restaurants and clinics.", priceRange: "₹₹", currenciesAccepted: "INR",
+  description: "AI consultancy for shops, restaurants and clinics. We find what slows a business down, then set up and look after the solution.", priceRange: "₹₹", currenciesAccepted: "INR",
   areaServed: ["Mangaluru", "Dakshina Kannada", "Kannur", "Kozhikode"].map((name) => ({ "@type": "City", name })),
   founder: ["Muhammed Shameer", "Humraz Afsal", "Safwan M"].map((name) => ({ "@type": "Person", name })),
   ...(CONTACT.phone && { telephone: CONTACT.phone }), ...(CONTACT.email && { email: CONTACT.email }),
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Solutions", itemListElement: SERVICES.map((s) => ({ "@type": "Offer", url: siteUrl(`/services/${s.slug}`), itemOffered: { "@type": "Service", name: s.title } })) },
 };
 
-const STEPS = ["We visit", "Agree in writing", "Set it up", "Test it", "Go live", "Look after it"];
+const STEPS = ["We listen", "We advise", "Agree in writing", "We set it up", "You test it", "We look after it"];
 
 function Demo({ w }: { w: (typeof WORK)[number] }) {
   const inside = (
@@ -48,7 +48,7 @@ export default function Home() {
 
         <section className="overflow-clip bg-[var(--sand)] py-24 lg:py-32">
           <div className="wrap flex flex-wrap items-end justify-between gap-8">
-            <h2 className="big">Open one. They work.</h2>
+            <h2 className="big">More than advice.</h2>
             <Link href="/work" className="cta">All our work <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className="mt-14 space-y-10 lg:mt-20 lg:space-y-14">
@@ -79,18 +79,18 @@ export default function Home() {
 
         <section className="bg-[var(--sky)] py-24 lg:py-36">
           <div className="wrap">
-            <h2 className="big">Something else in mind?</h2>
+            <h2 className="big">What else could run itself?</h2>
             <ul className="mt-10 flex flex-wrap gap-3 lg:mt-14 lg:gap-4">
               {CUSTOM_WORK.map((c, i) => <li key={c.name} className={`${i % 2 ? "from-right" : "from-left"} rounded-full bg-card px-6 py-3.5 text-xl font-medium tracking-[-.02em] lg:px-9 lg:py-5 lg:text-3xl`}>{c.name}</li>)}
             </ul>
-            <Link href="/audit" className="cta mt-10 lg:mt-14">Get a free audit <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/audit" className="cta mt-10 lg:mt-14">Free consultation <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </section>
 
         <section id="join" className="grid scroll-mt-0 overflow-clip lg:grid-cols-2">
           <article className="flex flex-col items-start bg-[#3b6f8c] px-5 pt-20 text-white sm:px-8 lg:px-14 lg:pt-28">
             <h2 className="big">Know a shop?</h2>
-            <p className="mt-5 max-w-sm text-xl leading-relaxed">Introduce us and earn {TIERS[0].commission} to {TIERS[2].commission}% when they sign up.</p>
+            <p className="mt-5 max-w-sm text-xl leading-relaxed">Introduce its owner to us and earn {TIERS[0].commission} to {TIERS[2].commission}% when they sign up.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={portalUrl("scout", "/join")} className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-[#17334a] transition-colors hover:bg-[#e3b48a]">Be a scout <ArrowRight className="h-4 w-4" /></a>
               <a href={portalUrl("scout", "/demo")} className="rounded-full border border-white/60 px-6 py-3.5 text-[15px] font-medium transition-colors hover:bg-white/10">Try it first</a>
@@ -99,7 +99,7 @@ export default function Home() {
           </article>
           <article className="flex flex-col items-start bg-[#a9cad4] px-5 pt-20 text-[#17334a] sm:px-8 lg:px-14 lg:pt-28">
             <h2 className="big">Know some code?</h2>
-            <p className="mt-5 max-w-sm text-xl leading-relaxed">Build for real shops. See the pay before you take the work.</p>
+            <p className="mt-5 max-w-sm text-xl leading-relaxed">Help us build the answers. See the pay before you take the work.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={portalUrl("dev", "/join")} className="inline-flex items-center gap-2.5 rounded-full bg-[#17334a] px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[#2d6886]">Join with GitHub <ArrowUpRight className="h-4 w-4" /></a>
               <a href={portalUrl("dev", "/demo")} className="rounded-full border border-[#17334a]/50 px-6 py-3.5 text-[15px] font-medium transition-colors hover:bg-white/30">Try it first</a>

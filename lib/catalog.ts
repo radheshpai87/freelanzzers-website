@@ -16,6 +16,8 @@ export interface Service {
   sign: string;
   name: string;
   title: string;
+  /** The problem an owner comes to us with, in their words. */
+  problem: string;
   who: string;
   short: string;
   startup: number;
@@ -33,7 +35,8 @@ export const SERVICES: Service[] = [
     slug: "pos",
     sign: "Billing",
     name: "POS & Billing",
-    title: "POS & business software",
+    title: "Billing & POS solution",
+    problem: "Slow billing?",
     who: "Retail shops, medical stores, bakeries, service shops and wholesalers",
     short: "Scan, bill and collect in seconds. Stock counts itself down with every sale.",
     startup: 10000,
@@ -72,7 +75,8 @@ export const SERVICES: Service[] = [
     slug: "supermarket",
     sign: "Supermarket",
     name: "Supermarket",
-    title: "Supermarket software",
+    title: "Supermarket solution",
+    problem: "Long queues?",
     who: "Grocery shops, minimarts and supermarkets",
     short: "Shorter queues: customers scan and pay on their own phone, and you approve at the exit.",
     startup: 18000,
@@ -109,7 +113,8 @@ export const SERVICES: Service[] = [
     slug: "restaurant",
     sign: "Restaurant",
     name: "Restaurant",
-    title: "Restaurant software",
+    title: "Restaurant solution",
+    problem: "Missed orders?",
     who: "Cafes, bakeries, fast-food counters and restaurants",
     short: "Guests scan, order and pay from the table. The kitchen gets the ticket at once.",
     startup: 12000,
@@ -146,7 +151,8 @@ export const SERVICES: Service[] = [
     slug: "clinic",
     sign: "Clinic",
     name: "Clinic",
-    title: "Clinic software",
+    title: "Clinic solution",
+    problem: "Lost records?",
     who: "Single-doctor to multi-doctor clinics",
     short: "Records, queue, prescriptions and billing in one place, with booking on WhatsApp.",
     startup: 12000,
@@ -185,7 +191,8 @@ export const SERVICES: Service[] = [
     slug: "website",
     sign: "Website",
     name: "Website",
-    title: "Website development & digital presence",
+    title: "Website & digital presence",
+    problem: "No website?",
     who: "Local shops, clinics, restaurants and service businesses",
     short: "A quick, professional site that turns visitors into calls, chats and bookings.",
     startup: 10000,
@@ -222,7 +229,8 @@ export const SERVICES: Service[] = [
     slug: "seo",
     sign: "Get found",
     name: "SEO & Automation",
-    title: "SEO, automation & digital services",
+    title: "SEO & automation",
+    problem: "Hard to find?",
     who: "Any business that depends on people nearby",
     short: "Show up on Google and Maps when customers look, and let WhatsApp do the repeating work.",
     startup: 6000,
@@ -258,13 +266,13 @@ export const SERVICES: Service[] = [
   },
 ];
 
-/** Built to order. Quoted in writing after a free audit. */
+/** Built to order. Quoted in writing after a free consultation. */
 export const CUSTOM_WORK = [
+  { name: "AI assistants", text: "Trained on your own catalogue and common questions." },
   { name: "WhatsApp ordering & booking bots", text: "Answers, takes the order or booking, and hands over to a person when needed." },
   { name: "Digital catalogues & QR menus", text: "Change a price once and every table, poster and link is right." },
   { name: "Online ordering", text: "Your own storefront with cart, UPI and order alerts." },
   { name: "Business dashboards", text: "Orders, stock, customers and sales on one screen." },
-  { name: "AI assistants", text: "Trained on your own catalogue and common questions." },
   { name: "Branded mobile apps", text: "For supermarkets and chains that want their name on the phone." },
 ];
 

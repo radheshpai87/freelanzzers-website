@@ -5,7 +5,7 @@ import { Navigation } from "@/components/landing/navigation";
 import { seo } from "@/lib/seo";
 import { WORK } from "@/lib/work";
 
-export const metadata = seo({ title: "Live demos: billing, restaurant & clinic apps | FreeLanZZers", path: "/work", image: "work", description: "Open and try the billing, restaurant and clinic software we build, and visit websites we made for businesses in Mangaluru and Kannur. No sign-up needed." });
+export const metadata = seo({ title: "Live demos: billing, restaurant & clinic apps | FreeLanZZers", path: "/work", image: "work", description: "Open and try the billing, restaurant and clinic solutions we set up, and visit websites we made for businesses in Mangaluru and Kannur. No sign-up needed." });
 
 export default function WorkPage() {
   return (
