@@ -5,6 +5,8 @@ import { Navigation } from "@/components/landing/navigation";
 import { ScrollHandler } from "@/components/landing/scroll-handler";
 import { JsonLd } from "@/components/site/json-ld";
 import { Coast } from "@/components/site/coast";
+import { LoadAhead } from "@/components/site/load-ahead";
+import { Turntable } from "@/components/site/turntable";
 import { CUSTOM_WORK, SERVICES } from "@/lib/catalog";
 import { TIERS } from "@/lib/rules";
 import { seo, SITE, siteUrl } from "@/lib/seo";
@@ -12,8 +14,8 @@ import { CONTACT, portalUrl } from "@/lib/site";
 import { WORK } from "@/lib/work";
 
 export const metadata = seo({
-  title: "AI consultancy for shops in Mangaluru | FreeLanZZers", path: "/",
-  description: "AI consultancy for shops, restaurants and clinics in Mangaluru and Kannur. Tell us the problem: we advise you, set up the solution and look after it.",
+  title: "AI advice for local businesses in Mangaluru | FreeLanZZers", path: "/",
+  description: "An AI consultancy for shops, restaurants and clinics in Mangaluru and Kannur. Tell us the problem: we advise you, set up the solution and look after it.",
 });
 const COMPANY = {
   "@type": "ProfessionalService", "@id": `${SITE}/#company`, name: "FreeLanZZers", legalName: "FreeLanZZers Technologies", url: SITE, logo: `${SITE}/freelanzzers-emblem-dark.webp`, image: `${SITE}/og/home.jpg`,
@@ -29,7 +31,7 @@ const STEPS = ["We listen", "We advise", "Agree in writing", "We set it up", "Yo
 function Demo({ w }: { w: (typeof WORK)[number] }) {
   const inside = (
     <>
-      <span className="sheet shadow-[0_26px_44px_-26px_rgba(18,42,60,.5)]"><img src={`/work/${w.slug}.webp`} alt="" width={1280} height={800} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" /></span>
+      <span className="sheet shadow-[0_26px_44px_-26px_rgba(18,42,60,.5)]"><img src={`/work/${w.slug}.webp`} srcSet={`/work/${w.slug}-800.webp 800w, /work/${w.slug}.webp 1280w`} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 46vw, 36vw" alt="" width={1280} height={800} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" /></span>
       <span className="mt-4 flex items-baseline justify-between gap-4 text-lg"><span className="font-medium">{w.name}</span><span className="text-foreground/75">{w.kind}</span></span>
     </>
   );
@@ -44,6 +46,7 @@ export default function Home() {
       <Navigation />
       <main className="overflow-x-clip">
         <ScrollHandler />
+        <LoadAhead />
         <Coast />
 
         <section className="overflow-clip bg-[var(--sand)] py-24 lg:py-32">
@@ -104,7 +107,7 @@ export default function Home() {
               <a href={portalUrl("dev", "/join")} className="inline-flex items-center gap-2.5 rounded-full bg-[#17334a] px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[#2d6886]">Join with GitHub <ArrowUpRight className="h-4 w-4" /></a>
               <a href={portalUrl("dev", "/demo")} className="rounded-full border border-[#17334a]/50 px-6 py-3.5 text-[15px] font-medium transition-colors hover:bg-white/30">Try it first</a>
             </div>
-            <span className="from-right mt-auto w-[min(80%,28rem)] self-end pt-6"><span className="turn"><img src="/objects/website.webp" alt="" width={8320} height={520} loading="lazy" decoding="async" /></span></span>
+            <span className="from-right mt-auto w-[min(80%,28rem)] self-end pt-6"><Turntable slug="website" /></span>
           </article>
         </section>
       </main>

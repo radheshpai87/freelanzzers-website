@@ -102,5 +102,5 @@ numbers or email addresses. If it cannot answer, fixed rules take over.
 
 ## Demos
 
-- `/work` shows our products. Add or change one in `lib/work.ts`, with a 1280 px wide picture at `public/work/<slug>.webp`. Pictures are cached for 30 days, so give a changed one a new name.
+- `/work` shows our products. Add or change one in `lib/work.ts`, with a 1280 px wide picture at `public/work/<slug>.webp` and an 800 px one at `<slug>-800.webp`. Browsers keep pictures for a year, so give a changed one a new name.
 - `/scout/demo` and `/dev/demo` let anyone try the portals without an account. They run in the browser only and never touch the database.

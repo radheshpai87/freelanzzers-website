@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/site/logo";
 import { ScrollLink } from "@/components/site/scroll-link";
+import { SoonLink } from "@/components/site/soon-link";
 import { ThemeButton } from "@/components/site/theme-button";
 import { Turntable } from "@/components/site/turntable";
 import { SERVICES } from "@/lib/catalog";
@@ -59,9 +60,9 @@ export function Navigation() {
           <div className="min-h-0 overflow-hidden">
             <ul className="grid grid-cols-3 gap-x-1 px-3 pb-3 lg:grid-cols-6">
               {SERVICES.map((s) => (
-                <li key={s.slug}><Link href={`/services/${s.slug}`} onClick={close} className="island-thing">
-                  {open && <Turntable slug={s.slug} eager className="turn-hover" />}<span>{s.name}</span>
-                </Link></li>
+                <li key={s.slug}><SoonLink href={`/services/${s.slug}`} onClick={close} className="island-thing">
+                  {open && <Turntable slug={s.slug} eager small className="turn-hover" />}<span>{s.name}</span>
+                </SoonLink></li>
               ))}
             </ul>
             <div className="flex flex-col border-t border-border px-5 pb-6 pt-4 text-3xl font-medium tracking-[-.04em] lg:hidden">

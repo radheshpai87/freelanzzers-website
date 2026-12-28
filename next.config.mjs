@@ -28,8 +28,9 @@ const nextConfig = {
         ...(live ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] : []),
       ],
     },
-    // Pictures rarely change. When one does, it gets a new name.
-    { source: "/:folder(coast|objects|work|og)/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] }]
+    { source: "/:file(og/.*|.*\\.svg|.*\\.png|.*\\.webp)", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
+    // A changed picture gets a new name, so browsers and Cloudflare can keep these for good. The last rule wins.
+    { source: "/:folder(coast|objects|work)/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }]
   },
   images: {
     unoptimized: true,

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { RideFocus } from "@/components/site/ride-focus";
+import { SoonLink } from "@/components/site/soon-link";
 import { Turntable } from "@/components/site/turntable";
 import { inr, SERVICES } from "@/lib/catalog";
 
@@ -43,11 +44,11 @@ export function Coast() {
 
         <div className="coast-land">
           <div className="coast-sand" aria-hidden="true">
-            <svg className="absolute bottom-[calc(100%-1px)] left-0 h-[2.6svh] w-full" preserveAspectRatio="none"><defs><pattern id="shore" width="420" height="24" patternUnits="userSpaceOnUse"><path d="M0 14C70 2 140 2 210 12S350 24 420 14V26H0z" fill="var(--sand)" /></pattern></defs><rect width="100%" height="100%" fill="url(#shore)" /></svg>
+            <svg className="absolute bottom-[calc(100%-1px)] left-0 h-[2.6svh] w-full" preserveAspectRatio="none"><defs><pattern id="shore" width="420" height="90" patternUnits="userSpaceOnUse"><path d="M0 14C70 2 140 2 210 12S350 24 420 14V90H0z" fill="var(--sand)" /></pattern></defs><rect width="100%" height="100%" fill="url(#shore)" /></svg>
             <span className="coast-road"><Pic name="scooter" w={675} h={554} className="coast-passing cross-page" /></span>
           </div>
           <div className="coast-hello">
-            <h1 className="font-medium">AI advice<br />for shops.</h1>
+            <h1 className="font-medium">AI advice<br />for local<br />businesses.</h1>
             <p>We are an AI consultancy in Mangaluru and Kannur. Tell us what slows you down. We find the answer and set it up.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/audit" className="cta">Free consultation <ArrowRight className="h-4 w-4" /></Link>
@@ -62,7 +63,7 @@ export function Coast() {
           <ul className="coast-stops">
             {SERVICES.map((s, i) => (
               <li key={s.slug} className="coast-stop" style={{ "--i": i } as React.CSSProperties} data-stop={i}>
-                <h2 className="coast-name font-medium"><Link href={`/services/${s.slug}`}>{s.problem}</Link></h2>
+                <h2 className="coast-name font-medium"><SoonLink href={`/services/${s.slug}`}>{s.problem}</SoonLink></h2>
                 <p className="coast-price"><strong>{s.name}</strong><br />{inr(s.monthly)} a month <span aria-hidden="true">·</span> {inr(s.startup)} to start</p>
                 <Turntable slug={s.slug} className="coast-thing" />
               </li>

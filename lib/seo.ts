@@ -5,9 +5,9 @@ import { SITE_URL } from "@/lib/site";
 export const SITE = SITE_URL || "https://freelanzzers.in";
 export const siteUrl = (path: string) => `${SITE}${path === "/" ? "" : path}`;
 
-/** Everything one page tells Google, WhatsApp and the rest. Pictures are in public/og, 1200 by 630. */
+/** Everything one page tells Google, WhatsApp and the rest. Pictures are in public/og, 1200 by 630. Raise v when one changes. */
 export function seo({ title, description, path, image = "home", url = siteUrl(path) }: { title: string; description: string; path: string; image?: string; url?: string }): Metadata {
-  const picture = { url: `${SITE}/og/${image}.jpg`, width: 1200, height: 630, alt: title };
+  const picture = { url: `${SITE}/og/${image}.jpg?v=2`, width: 1200, height: 630, alt: title };
   return {
     title: { absolute: title }, description, alternates: { canonical: url },
     openGraph: { type: "website", siteName: "FreeLanZZers", locale: "en_IN", title, description, url, images: [picture] },

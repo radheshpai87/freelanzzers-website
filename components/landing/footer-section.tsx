@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Logo } from "@/components/site/logo";
+import { SoonLink } from "@/components/site/soon-link";
 import { ScrollLink } from "@/components/site/scroll-link";
 import { SERVICES } from "@/lib/catalog";
 import { CONTACT, portalUrl } from "@/lib/site";
@@ -28,14 +28,14 @@ export function FooterSection() {
           <div className="grid grid-cols-2 gap-10 text-[15px] sm:grid-cols-3">
             <nav aria-label="Solutions">
               <h2 className="mb-4 font-semibold">Solutions</h2>
-              <ul className="space-y-3">{SERVICES.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`} className={link}>{s.name}</Link></li>)}</ul>
+              <ul className="space-y-3">{SERVICES.map((s) => <li key={s.slug}><SoonLink href={`/services/${s.slug}`} className={link}>{s.name}</SoonLink></li>)}</ul>
             </nav>
             <nav aria-label="Get started">
               <h2 className="mb-4 font-semibold">Get started</h2>
               <ul className="space-y-3">
-                <li><Link href="/work" className={link}>Our work</Link></li>
-                <li><Link href="/audit" className={link}>Free consultation</Link></li>
-                <li><Link href="/calculator" className={link}>Work out a price</Link></li>
+                <li><SoonLink href="/work" className={link}>Our work</SoonLink></li>
+                <li><SoonLink href="/audit" className={link}>Free consultation</SoonLink></li>
+                <li><SoonLink href="/calculator" className={link}>Work out a price</SoonLink></li>
                 <li><ScrollLink to="pricing" className={link}>All prices</ScrollLink></li>
                 <li><ScrollLink to="process" className={link}>How we work</ScrollLink></li>
               </ul>
@@ -45,14 +45,14 @@ export function FooterSection() {
               <ul className="space-y-3">
                 <li><a href={portalUrl("scout")} className={link}>Scout portal</a></li>
                 <li><a href={portalUrl("dev")} className={link}>Developer portal</a></li>
-                <li><Link href="/launch" className={link}>Launch ceremony</Link></li>
+                <li><SoonLink href="/launch" className={link}>Launch ceremony</SoonLink></li>
               </ul>
             </nav>
           </div>
         </div>
         <div className="flex flex-col justify-between gap-3 py-7 text-sm text-[#a3bac6] sm:flex-row">
           <p>© 2026 FreeLanZZers Technologies. Founded by Muhammed Shameer, Humraz Afsal and Safwan M.</p>
-          <p><Link href="/privacy" className="underline-offset-4 hover:underline">Privacy</Link> · Mangaluru &amp; Kannur</p>
+          <p><SoonLink href="/privacy" className="underline-offset-4 hover:underline">Privacy</SoonLink> · Mangaluru &amp; Kannur</p>
         </div>
       </div>
     </footer>

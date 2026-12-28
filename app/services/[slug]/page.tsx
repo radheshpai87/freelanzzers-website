@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { FooterSection } from "@/components/landing/footer-section";
 import { Navigation } from "@/components/landing/navigation";
 import { Bill } from "@/components/site/bill";
+import { SoonLink } from "@/components/site/soon-link";
 import { Turntable } from "@/components/site/turntable";
 import { JsonLd } from "@/components/site/json-ld";
 import { seo, SITE, siteUrl } from "@/lib/seo";
@@ -87,7 +88,7 @@ export default async function ServicePage({ params }: Props) {
       <section className="border-t border-border bg-card py-16">
         <nav aria-label="Other solutions" className="wrap flex flex-wrap items-center gap-3">
           <span className="mr-2 text-muted-foreground">Other solutions</span>
-          {SERVICES.filter((o) => o.slug !== s.slug).map((o) => <Link key={o.slug} href={`/services/${o.slug}`} className="cta-quiet !py-2.5">{o.name}</Link>)}
+          {SERVICES.filter((o) => o.slug !== s.slug).map((o) => <SoonLink key={o.slug} href={`/services/${o.slug}`} className="cta-quiet !py-2.5">{o.name}</SoonLink>)}
         </nav>
       </section>
       <section className="wrap py-24 lg:py-32">
