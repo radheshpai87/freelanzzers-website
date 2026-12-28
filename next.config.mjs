@@ -29,10 +29,6 @@ const nextConfig = {
         ...(https ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] : []),
       ],
     },
-    // Keeps Cloudflare from adding its visitor counter, which the policy above blocks and browsers then report as an error.
-    // Portals and client pages are private and must never be stored. Public pages may be kept, but are checked each time.
-    { source: "/:page((?!_next/|api/|.*\\.[a-zA-Z0-9]+$).*)", headers: [{ key: "Cache-Control", value: "private, no-store, no-transform" }] },
-    ...["/", "/:page(work|calculator|audit|join|launch|privacy)", "/services/:slug"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "no-cache, no-transform" }] })),
     { source: "/:file(og/.*|.*\\.svg|.*\\.png|.*\\.webp)", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
     // A changed picture gets a new name, so browsers and Cloudflare can keep these for good. The last rule wins.
     { source: "/:folder(coast|objects|work)/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }]
