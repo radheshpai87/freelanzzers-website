@@ -48,6 +48,10 @@ they pick up to three as their best work and add a resume, and they are in once 
 3. On your own computer use `http://localhost:3000/scout` and `/dev`, with `http://localhost:3000/api/auth/google/callback` for Google
    and a second GitHub app with the callback `http://localhost:3000/api/auth`.
 
+With one address and no subdomains, there is a single Google redirect: `https://your-address/api/auth/google/callback`.
+
+`sh scripts/signin-keys.sh` shows the right addresses, asks for the four keys, saves them in `.env` and restarts the Docker site.
+
 Resumes are in `data/resumes`, readable only by HQ and their owner. The daily backup copies the database, not that folder, so copy it too.
 Declining someone deletes their resume and GitHub details.
 
