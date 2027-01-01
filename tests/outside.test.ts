@@ -5,19 +5,21 @@ import { after, before, test } from "node:test";
 import { NextRequest } from "next/server";
 
 process.env.DATA_DIR = ":memory:";
-import { get } from "@/lib/server/db";
+import { runAgents, setAll } from "@/lib/server/agents";
+import { all, get, run } from "@/lib/server/db";
 import { retryForwards } from "@/lib/server/forward";
-import { addLead } from "@/lib/server/store";
-import { object, think } from "@/lib/server/think";
+import { addLead, askQuestion, findLead, winLead } from "@/lib/server/store";
+import { object, think, wakeServices, writtenBy } from "@/lib/server/think";
 import { proxy } from "@/proxy";
 
 let reply: { status: number; body: unknown } = { status: 200, body: {} };
+let wait = "";
 let seen: { url?: string; headers: IncomingMessage["headers"]; body: any } | null = null;
 const server = createServer(async (req, res) => {
   let raw = "";
   for await (const part of req) raw += part;
   seen = { url: req.url, headers: req.headers, body: JSON.parse(raw) };
-  res.writeHead(reply.status, { "content-type": "application/json" }).end(JSON.stringify(reply.body));
+  res.writeHead(reply.status, { "content-type": "application/json", ...(wait && { "retry-after": wait }) }).end(JSON.stringify(reply.body));
 });
 before(async () => {
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
@@ -46,6 +48,59 @@ test("a refusal, a cut-off answer or an error falls back to the rules", async ()
   }
   reply = { status: 400, body: { type: "error", error: { type: "invalid_request_error", message: "no" } } };
   assert.equal(await think("Judge", {}, schema), null);
+});
+
+test("free services: Gemini never sees clients, a limit moves on to the next one, and a wrong shape is refused", async () => {
+  const base = process.env.ANTHROPIC_BASE_URL!;
+  const said = (content: string) => ({ choices: [{ message: { content } }], usage: { prompt_tokens: 5, completion_tokens: 2 } });
+  Object.assign(process.env, { GEMINI_API_KEY: "g", GEMINI_URL: `${base}/gemini` });
+  delete process.env.ANTHROPIC_API_KEY;
+  try {
+    seen = null;
+    reply = { status: 200, body: said('{"good":true}') };
+    assert.equal(await think("Judge", { business: "A real client" }, schema), null);
+    assert.equal(seen, null, "nothing about a client was sent");
+    const open = await think("Write", { service: "Billing" }, schema, { open: true });
+    assert.deepEqual(open, { good: true });
+    assert.equal(writtenBy(open), "gemini");
+
+    Object.assign(process.env, { GROQ_API_KEY: "q", GROQ_URL: `${base}/groq` });
+    const client = await think("Judge", {}, schema, { agent: "triage" });
+    assert.equal(writtenBy(client), "groq");
+    assert.equal(seen!.url, "/groq");
+    assert.deepEqual(get("SELECT agent, service, tokens_in, ok FROM ai_usage ORDER BY rowid DESC LIMIT 1"), { agent: "triage", service: "groq", tokens_in: 5, ok: 1 });
+
+    for (const wrong of ['{"good":"yes"}', '{"good":true,"extra":1}', "{}", "[]", "hello"]) {
+      reply = { status: 200, body: said(wrong) };
+      assert.equal(await think("Judge", {}, schema), null, wrong);
+    }
+    // Over the limit for the day: left alone, and the next service gets the open work.
+    wait = "4000";
+    reply = { status: 429, body: {} };
+    assert.equal(await think("Judge", {}, schema), null);
+    wait = "";
+    reply = { status: 200, body: said('{"good":true}') };
+    seen = null;
+    assert.equal(await think("Judge", {}, schema), null);
+    assert.equal(seen, null, "a resting service is not asked");
+    assert.equal(writtenBy(await think("Write", {}, schema, { open: true })), "gemini");
+  } finally {
+    wakeServices();
+    for (const key of ["GROQ_API_KEY", "GROQ_URL", "GEMINI_API_KEY", "GEMINI_URL"]) delete process.env[key];
+    process.env.ANTHROPIC_API_KEY = "test";
+  }
+});
+
+test("on autopilot a price question or a complaint still goes to a person, however sure the AI is", async () => {
+  const leadId = addLead("t", { source: "audit", business: "Shop", contact: "9845099999", service: "pos" });
+  winLead("t", leadId, { service: "pos", startup: 10000, monthly: 899 });
+  setAll("t", "auto");
+  for (const q of ["Where do I pay the bill?", "Can you reduce the price?", "The printer is not working", "പ്രിന്റർ വർക്ക് ചെയ്യുന്നില്ല"]) askQuestion(findLead(leadId)!, q);
+  reply = { status: 200, body: message('{"answer":"On this page.","sure":true}') };
+  await runAgents();
+  assert.deepEqual(all("SELECT question FROM tickets WHERE status = 'answered'"), [{ question: "Where do I pay the bill?" }]);
+  assert.equal(all("SELECT 1 FROM actions WHERE kind = 'support' AND status = 'pending'").length, 3);
+  for (const t of ["messages", "tickets", "invoices", "actions", "tasks", "projects", "leads", "settings", "ai_usage"]) run(`DELETE FROM ${t}`);
 });
 
 test("an enquiry the Control Center missed is sent again until it arrives", async () => {

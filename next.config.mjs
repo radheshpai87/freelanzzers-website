@@ -10,6 +10,8 @@ const policy = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  // Talks to WhatsApp and loads its own parts while running, so it is not bundled.
+  serverExternalPackages: ["@whiskeysockets/baileys", "pino"],
   agentRules: false,
   // Accounts and payouts live in ./data. Never copy them into a build.
   outputFileTracingExcludes: { "/*": ["./data/**", "./.env*"] },

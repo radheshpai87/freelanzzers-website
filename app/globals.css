@@ -382,3 +382,9 @@ a:hover > .sheet { transform: translateY(-10px) rotate(-1deg); }
   .settle { animation: none; }
   .sheet, .roll > span, .island-more, .island-plus, .porthole * { transition: none; }
 }
+
+/* The company map: lines from the middle to each department. The bright part moves when a department worked today. */
+.wire, .wire-on { fill: none; vector-effect: non-scaling-stroke; stroke: var(--border); stroke-width: 2; }
+.wire-on { stroke: #2bb5d6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 90; animation: wire 3.2s linear infinite; }
+@keyframes wire { to { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce) { .wire-on { animation: none; stroke-dasharray: none; stroke-width: 2; } }

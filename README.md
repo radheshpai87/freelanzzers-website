@@ -16,6 +16,7 @@ pnpm install
 pnpm seed     # optional: made-up people and shops, only into an empty database
 pnpm dev
 pnpm test
+npm run demo  # the made-up company, kept apart in data/demo
 ```
 
 Data is one SQLite file in `data/`. Delete that folder to start again.
@@ -92,13 +93,23 @@ template approved in Meta's WhatsApp Manager and put its name in `WHATSAPP_TEMPL
 >
 > You can ask us anything there.
 
-Replies to that WhatsApp number do not reach this app.
+Replies to that official number do not reach this app. Replies to a linked phone do.
 
 ## Agents
 
-They run after every change and every ten minutes (`lib/server/agents.ts`). Each can be off, ask first or work alone, except
-Applications, Quality check and Payouts, which always ask. A UPI payment that a client reports also always needs your yes. Claude receives business names, notes and briefs, never phone
-numbers or email addresses. If it cannot answer, fixed rules take over.
+They run after every change and every ten minutes (`lib/server/agents.ts`). The HQ dashboard shows all of them by department, with one switch:
+**Autopilot**, **Ask me first** or **Pause all**. Each agent can also be set by itself. Applications, Quality check, Payouts, Client care and Win-loss reader
+always ask, and so does a UPI payment that a client reports. Support desk also asks about prices, complaints and questions in Malayalam or Kannada.
+
+**AI** is in `lib/server/think.ts`. Groq (free) is tried first, then Claude (paid) if its key is set, then fixed rules. Gemini's free service may be read by Google, so it
+only writes our own posts. They receive business names, notes and briefs, never phone numbers or email addresses. `npm run compare-ai` gives the same
+30 invented jobs to each free AI and writes a score in `data/ai-test`.
+
+## WhatsApp without the paid API
+
+HQ → WhatsApp links a phone like WhatsApp Web does, using Baileys. It is free but **not official, and WhatsApp can block the number**: use a spare one.
+It writes only to people already in HQ, five at a time and 40 a day, and stops when someone replies STOP. Replies from clients become questions for the Support desk.
+The login is in `data/wa-login`: whoever has that folder can use the number. Once the `WHATSAPP_` keys are set, messages go through the official API instead.
 
 ## Demos
 

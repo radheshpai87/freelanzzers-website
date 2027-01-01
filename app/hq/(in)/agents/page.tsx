@@ -4,7 +4,7 @@ import { ago, Heading, time, Title } from "@/components/portal/ui";
 import { AGENTS, lastRun, modeOf, modesOf } from "@/lib/server/agents";
 import { requireUser } from "@/lib/server/auth";
 import { all } from "@/lib/server/db";
-import { hasClaude } from "@/lib/server/think";
+import { hasAi } from "@/lib/server/think";
 
 const MODES = [["auto", "Does it alone"], ["ask", "Asks me first"], ["off", "Off"]] as const;
 
@@ -14,7 +14,7 @@ export default async function Agents() {
   return (
     <>
       <Title sub={`${AGENTS.length} helpers that run whenever something happens, and every few minutes in between.`} side={<ActionForm action={runNowAction}><Submit className="cta">Run them now</Submit></ActionForm>}>Agents</Title>
-      {!hasClaude() && <p className="mb-6 rounded-2xl bg-[#ffa24c] px-6 py-5 text-[#0d2942]"><strong className="font-semibold">Claude is not connected.</strong> The agents work by fixed rules and templates for now. Add ANTHROPIC_API_KEY on the server for written judgement and better quotes.</p>}
+      {!hasAi() && <p className="mb-6 rounded-2xl bg-[#ffa24c] px-6 py-5 text-[#0d2942]"><strong className="font-semibold">No AI is connected.</strong> The agents work by fixed rules and templates for now. Add GROQ_API_KEY on the server for written judgement and better quotes.</p>}
       <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
         {AGENTS.map((a) => {
           const mode = modeOf(a);

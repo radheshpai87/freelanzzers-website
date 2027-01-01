@@ -2,12 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { askHq, decide, runAgents, setMode, type Mode } from "@/lib/server/agents";
+import { askHq, decide, runAgents, setAll, setMode, setPaused, type Mode } from "@/lib/server/agents";
 import * as auth from "@/lib/server/auth";
 import { log, Problem, run, setSetting } from "@/lib/server/db";
 import { saveResume } from "@/lib/server/files";
 import { githubOf, type Best } from "@/lib/server/github";
-import { mailOn } from "@/lib/server/messages";
+import { fullPhone, mailOn } from "@/lib/server/messages";
 import * as store from "@/lib/server/store";
 import { SKILLS } from "@/lib/site";
 
@@ -223,6 +223,39 @@ const hq = (work: (who: store.User, form: FormData) => Promise<Result | void> | 
 
 export const decideAction: Act = async (p, f) => hq((me, form) => { decide(me.name, text(form, "id"), text(form, "answer") === "yes"); wake(); })(p, f);
 export const modeAction: Act = async (p, f) => hq((me, form) => { setMode(me.name, text(form, "key"), text(form, "mode") as Mode); wake(); })(p, f);
+/** The one switch on the dashboard. */
+export const autopilotAction: Act = async (p, f) =>
+  hq((me, form) => {
+    const to = text(form, "to");
+    if (to === "paused") setPaused(me.name, true);
+    else if (to === "resume") setPaused(me.name, false);
+    else if (to === "auto" || to === "ask") setAll(me.name, to);
+    else throw new Problem("Unknown choice.");
+    wake();
+  })(p, f);
+export const whatsappAction: Act = async (p, f) =>
+  hq(async (me, form) => {
+    const what = text(form, "do");
+    const link = await import("@/lib/server/wa-link");
+    if (what === "on") { await link.turnOn(); log(me.name, "Started linking a WhatsApp number"); }
+    else if (what === "off") { await link.turnOff(); log(me.name, "Unlinked WhatsApp"); }
+    else if (what === "code") {
+      const phone = fullPhone(text(form, "phone", 20));
+      if (phone.length < 11 || phone.length > 15) throw new Problem("Enter the full phone number.");
+      try { await link.pairWith(phone); } catch { throw new Problem("WhatsApp did not give a code. Scan the picture instead, or try again in a minute."); }
+    }
+    else if (what === "leads-on" || what === "leads-off") setSetting("wa-new-leads", what === "leads-on" ? "1" : "");
+    else throw new Problem("Unknown choice.");
+  })(p, f);
+export const reviewLinkAction: Act = async (p, f) =>
+  hq((me, form) => {
+    const link = text(form, "link", 300);
+    if (link && !/^https:\/\/\S+\.\S+$/.test(link)) throw new Problem("Paste the full https:// link.");
+    setSetting("review-link", link);
+    log(me.name, link ? "Saved the Google review link" : "Removed the Google review link");
+    wake();
+    return { ok: "Saved." };
+  })(p, f);
 export const runNowAction: Act = async (p, f) => hq(async () => { await runAgents(); return { ok: "Done. Everything is up to date." }; })(p, f);
 export const tdsAction: Act = async (p, f) =>
   hq((me, form) => {

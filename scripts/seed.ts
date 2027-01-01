@@ -54,6 +54,22 @@ async function main() {
   s.winLead("Demo", lead("Demo Cafe", "9800000002", "Restaurant or cafe", "restaurant", "Wants QR ordering at 18 tables.", 3, null), { service: "restaurant", startup: 12000, monthly: 1199 }, now - DAY);
   lead("Demo Clinic", "9800000003", "Clinic", "clinic", "Two doctors. Patients keep calling to ask about the queue.", 1, scout);
   lead("Demo Stores", "9800000004", "Supermarket or grocery", "", "Long lines in the evening, wants faster billing.", 0, null);
+
+  // Two clients who are already live, and older leads, so follow-up work has something to do.
+  const liveClient = (business: string, contact: string, category: string, service: string, startup: number, monthly: number, days: number) => {
+    const leadId = lead(business, contact, category, service, "Started last season.", days + 20, null);
+    const p = s.winLead("Demo", leadId, { service, startup, monthly }, now - (days + 18) * DAY);
+    run("UPDATE projects SET status = 'live', advance_at = ?, handover_at = ? WHERE id = ?", now - (days + 17) * DAY, now - days * DAY, p);
+    return leadId;
+  };
+  const pharmacy = liveClient("Demo Medicals", "9800000005", "Medical store", "pos", 10000, 899, 33);
+  const dental = liveClient("Demo Dental Care", "9800000006", "Clinic", "clinic", 12000, 1299, 18);
+  s.askQuestion(s.findLead(pharmacy)!, "Where can I see my bills and pay them?");
+  s.askQuestion(s.findLead(dental)!, "Can you give us a discount on the monthly bill?");
+  [["Demo Fancy Store", "Retail shop", "pos"], ["Demo Tea Point", "Restaurant or cafe", "restaurant"], ["Demo Fitness", "Gym", "website"], ["Demo Salon", "Salon or spa", "website"], ["Demo Textiles", "Retail shop", "seo"], ["Demo Juice Bar", "Restaurant or cafe", "restaurant"]].forEach(([name, type, service], i) => {
+    const leadId = lead(name, `981000000${i}`, type, service, "", 50 + i, i === 0 ? scout : null);
+    run("UPDATE leads SET status = 'lost', score = 40 WHERE id = ?", leadId);
+  });
   await runAgents();
   console.log(`Ready. Sign in as founder@demo.test, scout@demo.test or dev@demo.test with the password ${PASSWORD}`);
 }

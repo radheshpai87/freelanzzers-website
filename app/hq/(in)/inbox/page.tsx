@@ -3,10 +3,12 @@ import { ActionForm, Submit } from "@/components/portal/form";
 import { ago, Empty, Heading, Title } from "@/components/portal/ui";
 import { requireUser } from "@/lib/server/auth";
 import { byHand, mailOn, messageText, sentMessages, waitingMessages, whatsappOn } from "@/lib/server/messages";
+import { linkOnline } from "@/lib/server/wa-state";
 import { openTickets } from "@/lib/server/store";
 
 export default async function Inbox() {
   await requireUser("hq");
+  const waOn = whatsappOn() || linkOnline();
   const [tickets, waiting, sent] = [openTickets(), waitingMessages(), sentMessages()];
   return (
     <>
@@ -24,7 +26,7 @@ export default async function Inbox() {
         </ul>
       )}
       <Heading>Messages to send</Heading>
-      {!(mailOn() && whatsappOn()) && <p className="mb-4 max-w-2xl text-muted-foreground">{mailOn() ? "WhatsApp is" : whatsappOn() ? "Email is" : "WhatsApp and email are"} not connected yet, so those messages wait here. Open one, press send, then mark it as sent.</p>}
+      {!(mailOn() && waOn) && <p className="mb-4 max-w-2xl text-muted-foreground">{mailOn() ? "WhatsApp is" : waOn ? "Email is" : "WhatsApp and email are"} not connected yet, so those messages wait here. Open one, press send, then mark it as sent.</p>}
       {waiting.length === 0 ? <Empty>Everything has gone out.</Empty> : (
         <ul className="space-y-3">
           {waiting.map((m) => (

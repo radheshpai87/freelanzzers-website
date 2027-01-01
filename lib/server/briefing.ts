@@ -23,6 +23,10 @@ export function facts(now = Date.now()) {
   };
 }
 
+/** What to do first: money, then clients, then everything else. A fixed order, so it is never a guess. */
+export const topThree = () => all<{ title: string }>(`SELECT title FROM actions WHERE status = 'pending'
+  ORDER BY CASE WHEN kind IN ('claim','payout') OR agent = 'billing' THEN 0 WHEN kind IN ('support','quote') OR agent = 'care' THEN 1 WHEN kind IN ('review','handover','plan','assign') THEN 2 ELSE 3 END, created_at LIMIT 3`).map((a) => a.title);
+
 export function briefing(now = Date.now()) {
   const f = facts(now);
   const did = [
@@ -34,7 +38,8 @@ export function briefing(now = Date.now()) {
     f.toPay && `${n(f.toPay, "payout")} to send`, f.toSend && `${n(f.toSend, "message")} that did not go out`,
     f.lateBills && `${n(f.lateBills, "late bill")}, ${inr(f.lateAmount)}`, f.lateWork && `${n(f.lateWork, "piece")} of work past the due date`,
   ].filter(Boolean);
-  return `Last 24 hours: ${did.length ? did.join(", ") : "quiet"}.\nNeeds you: ${needs.length ? needs.join(", ") : "nothing"}.`;
+  const three = topThree();
+  return `Last 24 hours: ${did.length ? did.join(", ") : "quiet"}.\nNeeds you: ${needs.length ? needs.join(", ") : "nothing"}.${three.length ? `\nStart with:\n${three.map((t, i) => `${i + 1}. ${t}`).join("\n")}` : ""}`;
 }
 
 export function sendBriefing(now = Date.now()) {

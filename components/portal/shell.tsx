@@ -31,7 +31,7 @@ export async function Shell({ user, items, children }: { user: User; items: { na
         </div>
       </aside>
       <main className="min-w-0 px-5 py-8 sm:px-10 lg:py-12">
-        <div className="mx-auto max-w-5xl">
+        <div className={`mx-auto ${user.role === "hq" ? "max-w-6xl" : "max-w-5xl"}`}>
           {user.status === "pending" && (
             <p className="mb-8 rounded-2xl bg-[#e3b48a] px-6 py-5 text-[#17334a]"><strong className="font-semibold">Your application is with HQ.</strong> We will email you when you are in. Look around until then.</p>
           )}

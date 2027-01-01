@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import nodemailer, { type Transporter } from "nodemailer";
 import { DAY } from "@/lib/rules";
 import { all, run } from "./db";
+import { askedToStop, DAILY_LIMIT, linkOnline, sentByLink, wa } from "./wa-state";
 
 /**
  * Everything we send to people goes through this list first. When email or WhatsApp is connected it is delivered
@@ -81,6 +82,12 @@ async function whatsapp(m: Message) {
   if (!response.ok) throw new Error(`WhatsApp answered ${response.status}: ${(await response.text()).slice(0, 200)}`);
 }
 
+/** From the phone linked in HQ. The pauses are uneven on purpose: a burst of messages gets a number blocked. */
+export const LINK_PACE = { perRound: 5, pause: () => 3000 + Math.random() * 4000 };
+async function linked(m: Message) {
+  await wa.send!(fullPhone(m.to_contact), messageText(m));
+}
+
 const hourInIndia = (now: number) => new Date(now + 5.5 * 3_600_000).getUTCHours();
 
 /** Sends what is waiting. Clients only hear from us between 9 and 8 in the evening. */
@@ -90,14 +97,21 @@ export async function deliver(clientsToo: boolean, now = Date.now()) {
   const daytime = hourInIndia(now) >= 9 && hourInIndia(now) < 20;
   // Old messages stay for a person, so connecting an account later does not send a pile of stale ones.
   const list = all<Message>("SELECT * FROM messages WHERE status = 'waiting' AND created_at > ? ORDER BY created_at LIMIT 50", now - 3 * DAY);
+  let byLink = 0;
+  const left = DAILY_LIMIT - sentByLink(now);
   for (const m of list) {
     if (!m.internal && !(clientsToo && daytime)) continue;
-    const send = m.to_contact.includes("@") ? (mailOn() ? email : null) : whatsappOn() ? whatsapp : null;
+    const send = m.to_contact.includes("@") ? (mailOn() ? email : null) : whatsappOn() ? whatsapp : linkOnline() && byLink < Math.min(LINK_PACE.perRound, left) ? linked : null;
     if (!send) continue;
+    if (send !== email && askedToStop(fullPhone(m.to_contact).slice(-10))) {
+      run("UPDATE messages SET status = 'failed', error = 'They asked us to stop WhatsApp messages. Call them instead.' WHERE id = ?", m.id);
+      continue;
+    }
+    if (send === linked && byLink++) await new Promise((done) => setTimeout(done, LINK_PACE.pause()));
     if (!run("UPDATE messages SET status = 'sending', sent_at = ?, tries = tries + 1 WHERE id = ? AND status = 'waiting'", now, m.id)) continue;
     try {
       await send(m);
-      run("UPDATE messages SET status = 'sent', channel = ?, sent_at = ?, error = '' WHERE id = ?", send === email ? "Email" : "WhatsApp", Date.now(), m.id);
+      run("UPDATE messages SET status = 'sent', channel = ?, sent_at = ?, error = '' WHERE id = ?", send === email ? "Email" : send === linked ? "WhatsApp, linked" : "WhatsApp", Date.now(), m.id);
     } catch (error) {
       const text = error instanceof Error ? error.message : "Unknown error";
       console.error("[messages]", text);

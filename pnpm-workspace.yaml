@@ -1,2 +1,10 @@
 allowBuilds:
   sharp: true
+  # Work without their install scripts.
+  "@whiskeysockets/baileys": false
+  esbuild: false
+  protobufjs: false
+overrides:
+  zod: ^4.6.6
+# Brand-new packages are where tampered code hides. Wait a day.
+minimumReleaseAge: 1440

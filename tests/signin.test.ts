@@ -4,7 +4,7 @@ import { beforeEach, test } from "node:test";
 process.env.DATA_DIR = ":memory:";
 delete process.env.ANTHROPIC_API_KEY;
 
-import { pendingActions, runAgents } from "@/lib/server/agents";
+import { pendingActions, runAgents, setMode } from "@/lib/server/agents";
 import { all, db, get, run } from "@/lib/server/db";
 import { readResume, saveResume } from "@/lib/server/files";
 import { guessSkills, saveProfile, type GithubProfile } from "@/lib/server/github";
@@ -42,6 +42,7 @@ test("an account can be connected once, to one person", () => {
 });
 
 test("HQ sees a developer only once they applied, approval sends a mail, and declining deletes their files", async () => {
+  setMode("t", "posts", "off");
   const user = settle("github", who("1", "a@x.in"), "dev", null);
   saveProfile(user.id, { login: "octo", total: 4, contributions: 90, merged: 2, languages: [{ name: "Python", percent: 100 }], repos: [] } as unknown as GithubProfile);
   await runAgents();

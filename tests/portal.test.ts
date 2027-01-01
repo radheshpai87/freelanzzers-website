@@ -174,6 +174,7 @@ test("locked agents cannot be switched to automatic", () => {
 });
 
 test("suggestions disappear when someone handles them by hand", async () => {
+  setMode("t", "posts", "off");
   const dev = person("dev", "New", { status: "pending" });
   await runAgents();
   assert.equal(pendingActions().length, 1);
