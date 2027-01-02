@@ -245,8 +245,17 @@ const GUESS: Record<string, string> = {
   "Restaurant or cafe": "restaurant", Bakery: "pos", "Supermarket or grocery": "supermarket", "Retail shop": "pos", "Medical store": "pos", Clinic: "clinic",
 };
 
+/** The priced lines of a bill built in the calculator. More than one means several solutions or extras, which a standard quote would leave out. */
+const ownBill = (lead: Lead) => (lead.source === "calculator" ? lead.notes.split("\n").filter((l) => /: ₹[\d,]+/.test(l)) : []);
+
 async function quotes(agent: AgentInfo) {
   for (const lead of all<Lead>(`SELECT * FROM leads WHERE status = 'verified' AND quote = '' AND ${fresh("quote", "leads.id")} ORDER BY created_at LIMIT ?`, BATCH)) {
+    const bill = ownBill(lead);
+    if (bill.filter((l) => !l.startsWith("First year")).length > 1) {
+      const ref = `${lead.id}:bill`;
+      if (!known("nudge", ref)) propose({ ...agent, kind: "nudge" }, { ref, title: `Agree a price with ${lead.business}`, reason: `They built their own bill with more than one item, so no standard quote was sent:\n${bill.map((l) => `• ${l}`).join("\n")}\nCall them. When they agree, open Leads, press “They said yes” and enter the full amounts.`, payload: {}, engine: "rules", ask: true });
+      continue;
+    }
     const guess = findService(lead.service) ?? findService(GUESS[lead.category] ?? "website")!;
     const ai = await think<{ service: string; opening: string; benefits: string[] }>(
       `Prepare a WhatsApp quote for this business. service = the solution that fits best (keep "${guess.slug}" unless the notes clearly ask for another). opening = one or two sentences that show we understood their need. benefits = exactly three short points, taken only from the chosen solution's list. Do not mention any price: it is added afterwards.`,

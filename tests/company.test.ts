@@ -235,3 +235,20 @@ test("backups: one a day, fourteen kept", async () => {
   const files = readdirSync(join(dir, "backups")).sort();
   assert.deepEqual([files.length, files[0]], [14, "freelanzzers-2026-01-04.db"]);
 });
+
+test("a bill with several items goes to a person, never out as a standard quote", async () => {
+  for (const a of ["posts", "welcome"]) setMode("t", a, "off");
+  const add = (business: string, contact: string, notes: string) => s.addLead("t", { source: "calculator", business, contact, city: "Kannur", service: "pos", notes });
+  const two = add("Two Things", "9100000901", "Name: R\nPOS & Billing: ₹10,000 + ₹899 a month\nRestaurant: ₹12,000 + ₹1,199 a month\nFirst year: ₹47,176 before GST");
+  const one = add("One Thing", "9100000902", "Name: R\nPOS & Billing: ₹10,000 + ₹899 a month\nFirst year: ₹20,788 before GST");
+  await runAgents();
+  await runAgents();
+  assert.equal(s.findLead(two)!.quote, "");
+  const asks = pendingActions().filter((a) => a.ref === `${two}:bill`);
+  assert.equal(asks.length, 1);
+  assert.match(asks[0].reason, /₹47,176/);
+  decide("t", asks[0].id, true);
+  await runAgents();
+  assert.equal(s.findLead(two)!.quote, "");
+  assert.match(s.findLead(one)!.quote, /₹10,000/);
+});
