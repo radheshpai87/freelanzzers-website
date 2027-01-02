@@ -448,13 +448,17 @@ function handover(agent: AgentInfo) {
 /** Prices, complaints and Indian languages always go to a person, whatever the AI thinks of its own answer. */
 const forPerson = (question: string) => /discount|reduce|cheaper|refund|money back|cancel|legal|complain|not work|broken|problem|error|[\u0900-\u0D7F]/i.test(question);
 
+const SCRIPTS = [/[\u0900-\u097F]/, /[\u0B80-\u0BFF]/, /[\u0C00-\u0C7F]/, /[\u0C80-\u0CFF]/, /[\u0D00-\u0D7F]/];
+/** Free AI sometimes slips letters of another language into Malayalam or Kannada. "WhatsApp" with a local ending is fine, English letters after local ones are not. */
+export const garbled = (answer: string) => SCRIPTS.filter((s) => s.test(answer)).length > 1 || /[\u0900-\u0D7F][A-Za-z]/.test(answer);
+
 async function support(agent: AgentInfo) {
   for (const ticket of all<Ticket>(`SELECT * FROM tickets WHERE status = 'open' AND ${fresh("support", "tickets.id")} ORDER BY created_at LIMIT ?`, BATCH)) {
     const lead = findLead(ticket.lead_id)!;
     const project = leadProject(lead.id);
     const service = findService(lead.service);
-    const ai = await think<{ answer: string; sure: boolean }>(
-      "A client asked us this on their private page. Write the answer we send back, in two to five short sentences, in the language they wrote in. Use only the facts given here. Never say that something works with their device or software unless the facts say so. sure = true only when these facts fully answer the question. sure = false for complaints, faults, discounts, refunds, legal or medical matters, anything we would have to do or promise, and anything you do not know. When unsure, still write a kind reply that says a person will look at it.",
+    const ask = () => think<{ answer: string; sure: boolean }>(
+      "A client asked us this on their private page. Write the answer we send back, in two to five short sentences, in the language they wrote in. For Malayalam or Kannada, use only that script, apart from names like WhatsApp and UPI. Use only the facts given here. Never say that something works with their device or software unless the facts say so. sure = true only when these facts fully answer the question. sure = false for complaints, faults, discounts, refunds, legal or medical matters, anything we would have to do or promise, and anything you do not know. When unsure, still write a kind reply that says a person will look at it.",
       {
         question: ticket.question,
         facts: {
@@ -468,8 +472,10 @@ async function support(agent: AgentInfo) {
       object({ answer: text, sure: { type: "boolean" } }),
       { agent: agent.key },
     );
-    // Without AI the question simply waits in the inbox.
-    if (!ai?.answer) continue;
+    let ai = await ask();
+    for (let tries = 0; ai && garbled(ai.answer) && tries < 2; tries++) ai = await ask();
+    // Without a clean answer the question simply waits in the inbox.
+    if (!ai?.answer || garbled(ai.answer)) continue;
     propose(agent, { ref: ticket.id, title: `Answer ${lead.business}`, reason: `They asked: “${clip(ticket.question, 600)}”\n\n${clip(ai.answer, 1500)}`, payload: { answer: clip(ai.answer, 1500) }, engine: writtenBy(ai), ask: !ai.sure || forPerson(ticket.question) });
   }
 }
@@ -543,10 +549,10 @@ export async function winLoss(agent: AgentInfo, now = Date.now()) {
   };
   const counts = { solution: by((l) => findService(l.service)?.name ?? ""), typeOfBusiness: by((l) => l.category), city: by((l) => l.city), cameFrom: by((l) => (l.scout_id ? "scout" : l.source)) };
   const ai = await think<{ lessons: string[] }>(
-    "These are counts of leads we won and lost. Write one to three short lessons that help us judge new leads and write better quotes. Each lesson must follow from the counts and name them. Groups with fewer than three leads prove nothing. Never suggest a price or a discount.",
+    "These are counts of leads we won and lost. Write one to three short lessons that help us judge new leads and write better quotes. Keep each under 30 words. Each lesson must follow from the counts and name them. Groups with fewer than three leads prove nothing. Never suggest a price or a discount.",
     counts, object({ lessons: { type: "array", items: text } }), { agent: agent.key },
   );
-  const found = (ai?.lessons ?? []).slice(0, 3).map((l) => clip(l, 240)).filter(Boolean);
+  const found = (ai?.lessons ?? []).slice(0, 3).map((l) => clip(l, 500)).filter(Boolean);
   if (!found.length) {
     const sure = Object.entries(counts.cameFrom).filter(([, g]) => g.won + g.lost >= 3).sort((a, b) => b[1].won / (b[1].won + b[1].lost) - a[1].won / (a[1].won + a[1].lost))[0];
     if (!sure) return;

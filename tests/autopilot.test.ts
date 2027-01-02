@@ -6,7 +6,7 @@ for (const k of ["ANTHROPIC_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "SMTP_UR
 
 import { SERVICES } from "@/lib/catalog";
 import { DAY } from "@/lib/rules";
-import { AGENTS, agentViews, autopilot, care, decide, lessons, modeOf, modesOf, paused, pendingActions, posts, praise, readyPosts, runAgents, setAll, setMode, setPaused, updates, winLoss, weekOf, type AgentInfo } from "@/lib/server/agents";
+import { AGENTS, agentViews, autopilot, care, decide, lessons, modeOf, modesOf, paused, pendingActions, posts, praise, readyPosts, runAgents, setAll, setMode, setPaused, updates, winLoss, weekOf, type AgentInfo, garbled } from "@/lib/server/agents";
 import { topThree } from "@/lib/server/briefing";
 import { all, count, db, run, setSetting } from "@/lib/server/db";
 import * as s from "@/lib/server/store";
@@ -134,4 +134,12 @@ test("the dashboard counts only what people decided as agreement", () => {
   add(3, "done", "Asha"); add(4, "dismissed", "Asha");
   const view = agentViews().find((a) => a.key === "quotes")!;
   assert.deepEqual([view.agreed, view.decided, view.finished], [50, 2, 2]);
+});
+
+test("answers with letters of two languages mixed up are noticed", () => {
+  assert.equal(garbled("ബിൽ ഈ പേജിലൂടെയാണ് അടയ്ക്കേNDA."), true);
+  assert.equal(garbled("ಪ್ರಾರಂಭ ಮೊತ್ತದ இரண்டೂ ಅರ್ಧಗಳು"), true);
+  assert.equal(garbled("WhatsAppൽ അയയ്ക്കാം, UPI വഴി ₹899."), false);
+  assert.equal(garbled("ಬಿಲ್ ಅನ್ನು ಈ ಪುಟದಲ್ಲೇ UPI ಮೂಲಕ ಪಾವತಿಸಬಹುದು."), false);
+  assert.equal(garbled("Your bill is on this page."), false);
 });
