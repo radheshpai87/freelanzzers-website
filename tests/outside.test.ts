@@ -128,3 +128,17 @@ test("each portal lives on its own subdomain once the domain is set", () => {
   assert.equal(go("https://hq.evil.com/").headers.get("x-middleware-rewrite"), null);
   assert.ok(!(go("https://freelanzzers.in/", { "x-portal": "hq" }).headers.get("x-middleware-override-headers") ?? "").includes("x-portal"));
 });
+
+test("an unprotected visit moves to https, only on our own address", () => {
+  const old = [process.env.NEXT_PUBLIC_ROOT_DOMAIN, process.env.NEXT_PUBLIC_SITE_URL];
+  delete process.env.NEXT_PUBLIC_ROOT_DOMAIN;
+  process.env.NEXT_PUBLIC_SITE_URL = "https://site.example.com";
+  const visit = (host: string, proto?: string) => proxy(new NextRequest(`http://${host}/hq/sign-in?a=1`, { headers: { host, ...(proto ? { "x-forwarded-proto": proto } : {}) } })).headers.get("location");
+  assert.equal(visit("site.example.com", "http"), "https://site.example.com/hq/sign-in?a=1");
+  assert.equal(visit("site.example.com", "https"), null);
+  assert.equal(visit("evil.example.org", "http"), null);
+  assert.equal(visit("127.0.0.1", "http"), null);
+  process.env.NEXT_PUBLIC_ROOT_DOMAIN = "x.in";
+  assert.equal(visit("hq.x.in", "http"), "https://hq.x.in/hq/sign-in?a=1");
+  for (const [i, k] of ["NEXT_PUBLIC_ROOT_DOMAIN", "NEXT_PUBLIC_SITE_URL"].entries()) if (old[i] === undefined) delete process.env[k]; else process.env[k] = old[i];
+});

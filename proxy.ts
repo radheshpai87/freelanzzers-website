@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const PORTALS = ["scout", "dev", "hq"];
+const secureHost = () => (process.env.NEXT_PUBLIC_SITE_URL ?? "").match(/^https:\/\/([^/:]+)/)?.[1] ?? null;
 
 /**
  * scout.freelanzzers.in, dev.freelanzzers.in and hq.freelanzzers.in are all this one app.
@@ -13,6 +14,10 @@ export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const headers = new Headers(request.headers);
   headers.delete("x-portal");
+
+  // Passwords must never travel unprotected. Only for our own address, so a made-up Host cannot send people elsewhere.
+  const ours = root ? host === root || host.endsWith(`.${root}`) : host === secureHost();
+  if (ours && request.headers.get("x-forwarded-proto") === "http") return NextResponse.redirect(`https://${host}${pathname}${search}`, 308);
 
   const sub = host.split(".")[0];
   const portal = PORTALS.includes(sub) && (root ? host === `${sub}.${root}` : host.includes(".")) ? sub : null;
