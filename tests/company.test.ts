@@ -10,12 +10,13 @@ for (const k of ["ANTHROPIC_API_KEY", "SMTP_URL", "WHATSAPP_TOKEN"]) delete proc
 
 import { POST } from "@/app/api/razorpay/route";
 import { addMonths, DAY } from "@/lib/rules";
-import { decide, pendingActions, runAgents, setMode } from "@/lib/server/agents";
+import { decide, latestBills, pendingActions, runAgents, setMode } from "@/lib/server/agents";
 import { chaseBills, makeBills, payLink, settle, syncPayments } from "@/lib/server/billing";
 import { all, count, db, get, run, setSetting } from "@/lib/server/db";
 import { readPullRequest } from "@/lib/server/github";
 import { deliver, waitingMessages, type Message } from "@/lib/server/messages";
 import * as s from "@/lib/server/store";
+import { hideContacts } from "@/lib/server/think";
 
 const realFetch = globalThis.fetch;
 let calls: { url: string; method: string; body: any }[] = [];
@@ -251,4 +252,11 @@ test("a bill with several items goes to a person, never out as a standard quote"
   await runAgents();
   assert.equal(s.findLead(two)!.quote, "");
   assert.match(s.findLead(one)!.quote, /₹10,000/);
+});
+
+test("payment dates reach the AI and are not mistaken for phone numbers", () => {
+  const { projectId: p } = client(T0);
+  makeBills(T0);
+  s.payInvoice("t", bills(p)[0].id, "x", T0);
+  assert.match(hideContacts(JSON.stringify(latestBills())), /"paidOn":"31 January 2026"/);
 });
