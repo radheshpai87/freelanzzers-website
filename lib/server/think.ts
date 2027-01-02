@@ -44,6 +44,9 @@ async function chat(key: string, url: string, apiKey: string, model: string, ext
   }
 }
 
+/** True only when every account was made by the demo script. One real person is enough to make this false. */
+const demoOnly = () => count("SELECT COUNT(*) AS n FROM users") > 0 && !count("SELECT COUNT(*) AS n FROM users WHERE email NOT LIKE '%@demo.test'");
+
 let client: Anthropic | undefined;
 const SERVICES: Service[] = [
   {
@@ -53,6 +56,11 @@ const SERVICES: Service[] = [
   {
     key: "gemini", name: "Gemini", on: () => Boolean(process.env.GEMINI_API_KEY), openOnly: true,
     ask: (content, schema) => chat("gemini", process.env.GEMINI_URL || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", process.env.GEMINI_API_KEY!, process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", {}, content, schema),
+  },
+  {
+    // NVIDIA's free service forbids live use and personal data, and may learn from what it gets. So it works only among the made-up people of the demo.
+    key: "nemotron", name: "Nemotron", on: () => Boolean(process.env.NVIDIA_API_KEY) && demoOnly(),
+    ask: (content, schema) => chat("nemotron", process.env.NVIDIA_URL || "https://integrate.api.nvidia.com/v1/chat/completions", process.env.NVIDIA_API_KEY!, process.env.NVIDIA_MODEL || "nvidia/nemotron-3.5-super-vl-120b-a12b", { max_tokens: 8000 }, content, schema),
   },
   {
     key: "claude", name: "Claude", on: () => Boolean(process.env.ANTHROPIC_API_KEY),
@@ -69,12 +77,12 @@ const SERVICES: Service[] = [
 
 /** In the order they are tried. AI_ORDER changes it, for example "claude,groq". */
 function inOrder() {
-  const order = (process.env.AI_ORDER || "groq,gemini,claude").split(",").map((s) => s.trim());
+  const order = (process.env.AI_ORDER || "groq,gemini,nemotron,claude").split(",").map((s) => s.trim());
   return SERVICES.filter((s) => order.includes(s.key)).sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
 }
 /** Gemini alone is not enough: most work is about clients. */
 export const hasAi = () => inOrder().some((s) => s.on() && !s.openOnly);
-export const aiServices = () => inOrder().map((s) => ({
+export const aiServices = () => inOrder().filter((s) => s.key !== "nemotron" || s.on()).map((s) => ({
   key: s.key, name: s.name, on: s.on(), openOnly: Boolean(s.openOnly), resting: (resting.get(s.key) ?? 0) > Date.now(),
   today: count("SELECT COUNT(*) AS n FROM ai_usage WHERE service = ? AND at > ?", s.key, Date.now() - 86_400_000),
 }));

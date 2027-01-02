@@ -546,9 +546,14 @@ export async function winLoss(agent: AgentInfo, now = Date.now()) {
   propose(agent, { ref, title: `Lessons from ${closed.length} closed leads`, reason: found.map((l) => `• ${l}`).join("\n"), payload: { lessons: found }, engine: ai?.lessons.length ? writtenBy(ai) : "rules" });
 }
 
+/** Who paid and who still owes, newest first. */
+export const latestBills = () =>
+  all<Pick<Invoice, "kind" | "n" | "status" | "due_at" | "paid_at"> & { business: string; total: number }>("SELECT l.business, i.kind, i.n, i.amount + i.gst AS total, i.status, i.due_at, i.paid_at FROM invoices i JOIN projects p ON p.id = i.project_id JOIN leads l ON l.id = p.lead_id WHERE i.status != 'void' ORDER BY COALESCE(i.paid_at, i.due_at) DESC LIMIT 30")
+    .map((b) => ({ client: b.business, bill: billName(b), rupees: b.total, ...(b.paid_at ? { paidOn: india(b.paid_at).toISOString().slice(0, 16) } : { stillOwedDueOn: india(b.due_at).toISOString().slice(0, 10) }) }));
+
 /** Answers a founder's question from today's numbers. */
 export async function askHq(question: string) {
-  const ai = await think<{ answer: string }>("A founder of our company asks a question about the business. Answer from the data in at most six short sentences or a short list. Say so plainly when the data does not contain the answer.", { question, today: snapshot() }, object({ answer: text }), { agent: "ask" });
+  const ai = await think<{ answer: string }>("A founder of our company asks a question about the business. Answer from the data in at most six short sentences or a short list. Say so plainly when the data does not contain the answer.", { question, today: snapshot(), latestBills: latestBills() }, object({ answer: text }), { agent: "ask" });
   if (!ai) throw new Problem("No AI service answered. Check the connections under Settings.");
   return ai.answer;
 }

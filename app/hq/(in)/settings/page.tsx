@@ -14,7 +14,7 @@ import { aiServices } from "@/lib/server/think";
 import { SITE_URL } from "@/lib/site";
 
 const AI: Record<string, string> = {
-  groq: "Free AI that writes quotes, plans and answers.", gemini: "Free AI for our own posts only. Google may read what it gets, so it never sees clients.", claude: "Paid AI. Takes over when the free ones are at their limit.",
+  groq: "Free AI that writes quotes, plans and answers.", gemini: "Free AI for our own posts only. Google may read what it gets, so it never sees clients.", nemotron: "Free AI for testing in this demo. Never used on the live site.", claude: "Paid AI. Takes over when the free ones are at their limit.",
 };
 
 export default async function Settings() {
