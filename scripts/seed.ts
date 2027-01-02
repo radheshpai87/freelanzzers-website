@@ -15,7 +15,7 @@ async function main() {
   const person = (role: s.Role, name: string, status: string, skills: string[] = [], about = "") => {
     const userId = s.id();
     run("INSERT INTO users (id, role, name, email, phone, city, password, status, skills, link, about, upi, pan_ok, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-      userId, role, name, `${name.split(" ")[0].toLowerCase()}@demo.test`, "9800000000", "Mangaluru", password, status, JSON.stringify(skills), role === "dev" ? "https://github.com/example" : "", about, "demo@upi", status === "active" ? 1 : 0, Date.now() - 20 * DAY);
+      userId, role, name, `${name.split(" ")[0].toLowerCase()}@demo.test`, "0000000000", "Mangaluru", password, status, JSON.stringify(skills), role === "dev" ? "https://github.com/example" : "", about, "demo@upi", status === "active" ? 1 : 0, Date.now() - 20 * DAY);
     if (role === "dev") {
       const [login, lang] = [name.split(" ")[0].toLowerCase() + "-demo", skills[0] === "Next.js" ? "TypeScript" : "JavaScript"];
       const repo = (n: string, a: string, pinned: boolean) => ({ name: n, url: `https://github.com/example/${n}`, about: a, language: lang, languages: [lang, "CSS"], topics: [], stars: pinned ? 6 : 0, forks: 0, commits: 48, fork: false, pinned, live: "", updated: new Date(Date.now() - 5 * DAY).toISOString(), created: new Date(Date.now() - 300 * DAY).toISOString(), readme: "" });
@@ -32,10 +32,11 @@ async function main() {
   person("dev", "Newbie Demo", "pending", ["Next.js", "UI/UX"], "Built my college fest website and want to work on real client projects.");
 
   const now = Date.now();
+  // Numbers that cannot exist. Real-looking ones belong to somebody, and a linked WhatsApp would write to them.
   const lead = (business: string, contact: string, category: string, service: string, notes: string, days: number, scoutId: string | null) =>
     s.addLead("Demo", { business, contact, category, service, notes, city: "Mangaluru", person: "Demo Owner", source: scoutId ? "scout" : "audit", scoutId }, now - days * DAY);
 
-  const bakery = s.winLead("Demo", lead("Demo Bakery", "9800000001", "Bakery", "pos", "Bills by hand, stock runs out on Sundays.", 12, scout), { service: "pos", startup: 10000, monthly: 899 }, now - 10 * DAY);
+  const bakery = s.winLead("Demo", lead("Demo Bakery", "0000000001", "Bakery", "pos", "Bills by hand, stock runs out on Sundays.", 12, scout), { service: "pos", startup: 10000, monthly: 899 }, now - 10 * DAY);
   s.projectStep("Demo", bakery, "advance", now - 9 * DAY);
   s.addTasks("Demo", bakery, [
     { title: "Set-up and branding", brief: "Create the workspace from our template with logo, colours and users.", skill: "React", pay: 1000, days: 3 },
@@ -51,9 +52,9 @@ async function main() {
   s.reviewTask("Demo", one.id, true, "", now - 4 * DAY);
   handIn(two.id, "All 240 products imported. Totals match the Excel sheet.");
 
-  s.winLead("Demo", lead("Demo Cafe", "9800000002", "Restaurant or cafe", "restaurant", "Wants QR ordering at 18 tables.", 3, null), { service: "restaurant", startup: 12000, monthly: 1199 }, now - DAY);
-  lead("Demo Clinic", "9800000003", "Clinic", "clinic", "Two doctors. Patients keep calling to ask about the queue.", 1, scout);
-  lead("Demo Stores", "9800000004", "Supermarket or grocery", "", "Long lines in the evening, wants faster billing.", 0, null);
+  s.winLead("Demo", lead("Demo Cafe", "0000000002", "Restaurant or cafe", "restaurant", "Wants QR ordering at 18 tables.", 3, null), { service: "restaurant", startup: 12000, monthly: 1199 }, now - DAY);
+  lead("Demo Clinic", "0000000003", "Clinic", "clinic", "Two doctors. Patients keep calling to ask about the queue.", 1, scout);
+  lead("Demo Stores", "0000000004", "Supermarket or grocery", "", "Long lines in the evening, wants faster billing.", 0, null);
 
   // Two clients who are already live, and older leads, so follow-up work has something to do.
   const liveClient = (business: string, contact: string, category: string, service: string, startup: number, monthly: number, days: number) => {
@@ -62,12 +63,12 @@ async function main() {
     run("UPDATE projects SET status = 'live', advance_at = ?, handover_at = ? WHERE id = ?", now - (days + 17) * DAY, now - days * DAY, p);
     return leadId;
   };
-  const pharmacy = liveClient("Demo Medicals", "9800000005", "Medical store", "pos", 10000, 899, 33);
-  const dental = liveClient("Demo Dental Care", "9800000006", "Clinic", "clinic", 12000, 1299, 18);
+  const pharmacy = liveClient("Demo Medicals", "0000000005", "Medical store", "pos", 10000, 899, 33);
+  const dental = liveClient("Demo Dental Care", "0000000006", "Clinic", "clinic", 12000, 1299, 18);
   s.askQuestion(s.findLead(pharmacy)!, "Where can I see my bills and pay them?");
   s.askQuestion(s.findLead(dental)!, "Can you give us a discount on the monthly bill?");
   [["Demo Fancy Store", "Retail shop", "pos"], ["Demo Tea Point", "Restaurant or cafe", "restaurant"], ["Demo Fitness", "Gym", "website"], ["Demo Salon", "Salon or spa", "website"], ["Demo Textiles", "Retail shop", "seo"], ["Demo Juice Bar", "Restaurant or cafe", "restaurant"]].forEach(([name, type, service], i) => {
-    const leadId = lead(name, `981000000${i}`, type, service, "", 50 + i, i === 0 ? scout : null);
+    const leadId = lead(name, `000000001${i}`, type, service, "", 50 + i, i === 0 ? scout : null);
     run("UPDATE leads SET status = 'lost', score = 40 WHERE id = ?", leadId);
   });
   await runAgents();

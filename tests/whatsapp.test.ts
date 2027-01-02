@@ -77,3 +77,13 @@ test("without a linked phone messages wait", async () => {
   await deliver(true, NOON);
   assert.equal(get<{ status: string }>("SELECT status FROM messages")!.status, "waiting");
 });
+
+test("a made-up client's number is never written to", async () => {
+  write(1, "0000000001");
+  write(2, "9800000001");
+  run("INSERT INTO users (id, role, name, email, password, status, created_at) VALUES ('d', 'hq', 'D', 'founder@demo.test', 'x', 'active', 0)");
+  await deliver(true, NOON);
+  run("DELETE FROM users");
+  assert.equal(sent.length, 0);
+  assert.equal(count("SELECT COUNT(*) AS n FROM messages WHERE status = 'failed'"), 2);
+});

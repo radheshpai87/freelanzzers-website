@@ -10,6 +10,7 @@ import { agentViews, autopilot, DEPARTMENTS, lessons, pendingActions, readyPosts
 import { portalBase, requireUser } from "@/lib/server/auth";
 import { payOnline } from "@/lib/server/billing";
 import { topThree } from "@/lib/server/briefing";
+import { readiness } from "@/lib/server/ready";
 import { all, count } from "@/lib/server/db";
 import { mailOn, whatsappOn } from "@/lib/server/messages";
 import { aiServices, hasAi } from "@/lib/server/think";
@@ -31,6 +32,7 @@ export default async function Dashboard() {
   const order = topThree();
   const first = [...waiting].sort((a, b) => (order.indexOf(a.title) + 1 || 9) - (order.indexOf(b.title) + 1 || 9)).slice(0, 3);
   const agents = agentViews();
+  const missing = readiness().filter((c) => c.must && !c.ok);
   const posts = readyPosts();
   const learned = lessons();
   const events = all<{ id: number; at: number; who: string; what: string }>("SELECT * FROM log ORDER BY id DESC LIMIT 9");
@@ -67,6 +69,7 @@ export default async function Dashboard() {
         </section>
       )}
 
+      {missing.length > 0 && <p className="mb-6 rounded-2xl border border-border bg-card px-6 py-5"><strong className="font-semibold">Before real clients: {missing.length} left.</strong> {missing[0].fix} <Link className="text-link underline underline-offset-4" href={`${base}/settings`}>See the list</Link></p>}
       {!hasAi() && <p className="mb-6 rounded-2xl bg-[#ffa24c] px-6 py-5 text-[#0d2942]"><strong className="font-semibold">No AI is connected.</strong> Agents work by fixed rules for now. Add GROQ_API_KEY on the server; it is free.</p>}
       <CompanyMap departments={DEPARTMENTS.map((d) => ({ ...d, fact: facts[d.key] }))} agents={agents} paused={state === "paused"} hub={{ done: agents.reduce((n, a) => n + a.finished, 0), waiting: waiting.length }} />
 

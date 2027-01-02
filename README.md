@@ -34,7 +34,10 @@ It needs a server with a disk that stays, so not Vercel. The proxy in front must
 
 **Back up** the `portal_data` volume: it holds what everyone is owed.
 A copy is saved every day in its `backups` folder and the last 14 are kept.
-They sit on the same disk, so copy that folder to another machine too.
+They sit on the same disk, so once a week use HQ → Settings → **Download everything**: the database and the resumes in one file.
+
+**Restore:** stop the site, empty the volume, unpack the file into it (`freelanzzers.db` and `resumes/`), make it belong to user 1001, and start again.
+WhatsApp has to be linked again. HQ → Settings also lists what is still needed before real clients.
 
 ## Signing in
 
@@ -53,7 +56,7 @@ With one address and no subdomains, there is a single Google redirect: `https://
 
 `sh scripts/signin-keys.sh` shows the right addresses, asks for the four keys, saves them in `.env` and restarts the Docker site.
 
-Resumes are in `data/resumes`, readable only by HQ and their owner. The daily backup copies the database, not that folder, so copy it too.
+Resumes are in `data/resumes`, readable only by HQ and their owner. The daily backup copies only the database. "Download everything" has both.
 Declining someone deletes their resume and GitHub details.
 
 ## Mail

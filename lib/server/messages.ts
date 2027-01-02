@@ -46,6 +46,11 @@ export function fullPhone(contact: string) {
   const digits = contact.replace(/\D/g, "").replace(/^0+/, "");
   return digits.length === 10 ? `91${digits}` : digits;
 }
+/** Numbers that cannot be a client: too short, or from the made-up company, which used real-looking ones at first. */
+const notReal = (contact: string) => {
+  const phone = fullPhone(contact);
+  return phone.length < 11 || phone.length > 15 || (/^91(9800000\d{3}|981000000\d)$/.test(phone) && Boolean(all("SELECT 1 FROM users WHERE email LIKE '%@demo.test' LIMIT 1").length));
+};
 /** A link that opens the message ready to send. A person still presses send. */
 export const byHand = (m: Pick<Message, "to_contact" | "subject" | "body" | "link">) =>
   m.to_contact.includes("@")
@@ -103,6 +108,10 @@ export async function deliver(clientsToo: boolean, now = Date.now()) {
     if (!m.internal && !(clientsToo && daytime)) continue;
     const send = m.to_contact.includes("@") ? (mailOn() ? email : null) : whatsappOn() ? whatsapp : linkOnline() && byLink < Math.min(LINK_PACE.perRound, left) ? linked : null;
     if (!send) continue;
+    if (send !== email && notReal(m.to_contact)) {
+      run("UPDATE messages SET status = 'failed', error = 'Not sent: this is not a real phone number.' WHERE id = ?", m.id);
+      continue;
+    }
     if (send !== email && askedToStop(fullPhone(m.to_contact).slice(-10))) {
       run("UPDATE messages SET status = 'failed', error = 'They asked us to stop WhatsApp messages. Call them instead.' WHERE id = ?", m.id);
       continue;

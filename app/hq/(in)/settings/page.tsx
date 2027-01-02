@@ -1,8 +1,9 @@
 import { companyAction, reviewLinkAction } from "@/app/portal-actions";
 import { ActionForm, Submit } from "@/components/portal/form";
-import { Field, Heading, Tag, Title } from "@/components/portal/ui";
-import { requireUser } from "@/lib/server/auth";
+import { ago, Field, Heading, Tag, Title } from "@/components/portal/ui";
+import { portalBase, requireUser } from "@/lib/server/auth";
 import { backups } from "@/lib/server/backup";
+import { lastDownload, readiness } from "@/lib/server/ready";
 import { companyUpi, payOnline } from "@/lib/server/billing";
 import { setting } from "@/lib/server/db";
 import { mailOn, whatsappOn } from "@/lib/server/messages";
@@ -18,6 +19,8 @@ const AI: Record<string, string> = {
 
 export default async function Settings() {
   await requireUser("hq");
+  const base = await portalBase("hq");
+  const checks = readiness();
   const saved = backups();
   const links: [string, boolean, string, string][] = [
     ...aiServices().map((s): [string, boolean, string, string] => [s.name, s.on, AI[s.key], s.key === "claude" ? "ANTHROPIC_API_KEY" : `${s.key.toUpperCase()}_API_KEY`]),
@@ -31,7 +34,16 @@ export default async function Settings() {
   return (
     <>
       <Title>Settings</Title>
-      <h2 className="mb-4 text-2xl font-medium tracking-tight">Connections</h2>
+      <h2 className="mb-4 text-2xl font-medium tracking-tight">Ready for real clients</h2>
+      <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+        {checks.map((c) => (
+          <li key={c.name} className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
+            <div className="min-w-0"><p className="font-medium">{c.name}</p>{!c.ok && <p className="text-[15px] text-muted-foreground">{c.fix}{c.path && c.path !== "/settings" && <> <a className="text-link underline underline-offset-4" href={`${base}${c.path}`}>Open</a></>}</p>}</div>
+            <Tag is={c.ok ? "active" : c.must ? "pending" : "off"} text={c.ok ? "Done" : c.must ? "Needed" : "Good to have"} />
+          </li>
+        ))}
+      </ul>
+      <Heading>Connections</Heading>
       <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
         {links.map(([name, on, does, keys]) => (
           <li key={name} className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
@@ -53,7 +65,8 @@ export default async function Settings() {
         <Submit>Save</Submit>
       </ActionForm>
       <Heading>Backups</Heading>
-      <p className="max-w-2xl text-muted-foreground">{saved.length ? `${saved.length} saved. The newest is ${saved.at(-1)}.` : "The first one is made when the agents next run."} They are on the same server, so copy the backups folder somewhere else as well.</p>
+      <p className="max-w-2xl text-muted-foreground">{saved.length ? `${saved.length} saved. The newest is ${saved.at(-1)}.` : "The first one is made when the agents next run."} They are on the same server, so they do not help if it breaks.</p>
+      <div className="mt-5 flex flex-wrap items-center gap-4"><a className="btn btn-main" href="/api/backup" download>Download everything</a><p className="text-muted-foreground">{lastDownload() ? `Last downloaded ${ago(lastDownload())}.` : "Never downloaded."} It holds private details, so keep it somewhere locked.</p></div>
     </>
   );
 }
