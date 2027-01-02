@@ -6,10 +6,10 @@ import { test } from "node:test";
 process.env.DATA_DIR = ":memory:";
 for (const k of ["GROQ_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"]) delete process.env[k];
 
-import { run } from "@/lib/server/db";
+import { run, setSetting } from "@/lib/server/db";
 import { aiServices, hasAi, object, think } from "@/lib/server/think";
 
-test("Nemotron works among made-up people only, and never once a real person is here", async () => {
+test("Nemotron works among made-up people, and with real ones only after HQ turns it on", async () => {
   let asked = 0;
   const server = createServer((_, res) => { asked++; res.end(JSON.stringify({ choices: [{ message: { content: '{"ok":true}' } }] })); });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
@@ -22,7 +22,12 @@ test("Nemotron works among made-up people only, and never once a real person is 
   add("b", "someone@example.com");
   assert.equal(await ask(), null);
   assert.equal(hasAi(), false);
-  assert.ok(!aiServices().some((s) => s.key === "nemotron"));
+  assert.equal(aiServices().find((s) => s.key === "nemotron")!.on, false);
   assert.equal(asked, 1);
+  setSetting("nemotron", "1");
+  assert.deepEqual(await ask(), { ok: true });
+  assert.equal(hasAi(), true);
+  setSetting("nemotron", "");
+  assert.equal(await ask(), null);
   server.close();
 });

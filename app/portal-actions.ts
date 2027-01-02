@@ -247,6 +247,13 @@ export const whatsappAction: Act = async (p, f) =>
     else if (what === "leads-on" || what === "leads-off") setSetting("wa-new-leads", what === "leads-on" ? "1" : "");
     else throw new Problem("Unknown choice.");
   })(p, f);
+export const nemotronAction: Act = async (p, f) =>
+  hq((me, form) => {
+    const on = text(form, "to") === "on";
+    setSetting("nemotron", on ? "1" : "");
+    log(me.name, on ? "Turned Nemotron on" : "Turned Nemotron off");
+    if (on) wake();
+  })(p, f);
 export const reviewLinkAction: Act = async (p, f) =>
   hq((me, form) => {
     const link = text(form, "link", 300);

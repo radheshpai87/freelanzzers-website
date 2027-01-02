@@ -105,7 +105,7 @@ They run after every change and every ten minutes (`lib/server/agents.ts`). The 
 always ask, and so does a UPI payment that a client reports. Support desk also asks about prices, complaints and questions in Malayalam or Kannada.
 
 **AI** is in `lib/server/think.ts`. Groq (free) is tried first, then Claude (paid) if its key is set, then fixed rules. Gemini's free service may be read by Google, so it
-only writes our own posts. They receive business names, notes and briefs, never phone numbers or email addresses. `npm run compare-ai` gives the same
+only writes our own posts. Nemotron (`NVIDIA_API_KEY`) works in the demo; NVIDIA's terms say testing only, so for real clients it stays off until HQ turns it on in Settings. They receive business names, notes and briefs, never phone numbers or email addresses. `npm run compare-ai` gives the same
 30 invented jobs to each free AI and writes a score in `data/ai-test`.
 
 ## WhatsApp without the paid API

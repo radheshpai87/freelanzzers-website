@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { jsonSchemaOutputFormat } from "@anthropic-ai/sdk/helpers/json-schema";
-import { count, run } from "./db";
+import { count, run, setting } from "./db";
 
 /** Phone numbers and emails never leave this server. */
 export const hideContacts = (text: string) =>
@@ -44,6 +44,7 @@ async function chat(key: string, url: string, apiKey: string, model: string, ext
   }
 }
 
+export const nemotronKey = () => Boolean(process.env.NVIDIA_API_KEY);
 /** True only when every account was made by the demo script. One real person is enough to make this false. */
 const demoOnly = () => count("SELECT COUNT(*) AS n FROM users") > 0 && !count("SELECT COUNT(*) AS n FROM users WHERE email NOT LIKE '%@demo.test'");
 
@@ -58,8 +59,8 @@ const SERVICES: Service[] = [
     ask: (content, schema) => chat("gemini", process.env.GEMINI_URL || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", process.env.GEMINI_API_KEY!, process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", {}, content, schema),
   },
   {
-    // NVIDIA's free service forbids live use and personal data, and may learn from what it gets. So it works only among the made-up people of the demo.
-    key: "nemotron", name: "Nemotron", on: () => Boolean(process.env.NVIDIA_API_KEY) && demoOnly(),
+    // NVIDIA's free terms are for testing, without personal data, and it may learn from what it gets. Outside the demo it works only when HQ turns it on.
+    key: "nemotron", name: "Nemotron", on: () => nemotronKey() && (demoOnly() || setting("nemotron", "") === "1"),
     ask: (content, schema) => chat("nemotron", process.env.NVIDIA_URL || "https://integrate.api.nvidia.com/v1/chat/completions", process.env.NVIDIA_API_KEY!, process.env.NVIDIA_MODEL || "nvidia/nemotron-3.5-super-vl-120b-a12b", { max_tokens: 8000 }, content, schema),
   },
   {
@@ -82,7 +83,7 @@ function inOrder() {
 }
 /** Gemini alone is not enough: most work is about clients. */
 export const hasAi = () => inOrder().some((s) => s.on() && !s.openOnly);
-export const aiServices = () => inOrder().filter((s) => s.key !== "nemotron" || s.on()).map((s) => ({
+export const aiServices = () => inOrder().filter((s) => s.key !== "nemotron" || nemotronKey()).map((s) => ({
   key: s.key, name: s.name, on: s.on(), openOnly: Boolean(s.openOnly), resting: (resting.get(s.key) ?? 0) > Date.now(),
   today: count("SELECT COUNT(*) AS n FROM ai_usage WHERE service = ? AND at > ?", s.key, Date.now() - 86_400_000),
 }));
